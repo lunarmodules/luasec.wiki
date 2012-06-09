@@ -1,6 +1,6 @@
 === Index ===
 
-* [[#wiki-sslnewcontextparams|ssl.newcontext]]
+* [[LuaSec 0.4#wiki-sslnewcontext|ssl.newcontext]]
 * ssl.wrap
 * conn:close
 * conn:dohandshake
@@ -12,7 +12,8 @@
 
 ----
 
-==== ssl.newcontext(params) ====
+==== ssl.newcontext ====
+''ssl.newcontext(params)''
 
 Creates a context that is used to wrap a TCP connection. In case of errors, the function returns <code>nil</code>, followed by an error message.
 
