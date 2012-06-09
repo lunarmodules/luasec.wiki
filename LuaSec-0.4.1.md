@@ -1,5 +1,5 @@
 ### Index
-* [https.request](/luasec/wiki/LuaSec-0.4.1#https_request)
+* [https.request](/brunoos/luasec/wiki/LuaSec-0.4.1#https_request)
 
 <span id="ssl_newcontext"></span>
 ### ssl.newcontext(params)
