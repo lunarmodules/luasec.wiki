@@ -1,15 +1,3 @@
-* [[LuaSec 0.4.1#wiki-ssl_newcontext|ssl.newcontext]]
-* [[LuaSec 0.4.1#wiki-ssl_wrap|ssl.wrap]]
-* conn:close
-* conn:dohandshake
-* conn:receive
-* conn:send
-* conn:settimeout
-* conn:want
-* https.request
-
-----
-
 <span id="ssl_newcontext"></span>
 ==== ssl.newcontext(params) ====
 
@@ -142,9 +130,9 @@ Closes the connection.
 
 Performs theTLS/SSL handshake to establesh the secure connection. In case of success, the function returns <tt>true</tt>, otherwise, <tt>false</tt> followed by an error message.
 
-If timeout is set, <tt>conn:dohandshake</tt> can return <tt>nil</tt> followed by <tt>"wantread"</tt> or <tt>"wantwrite"</tt> to indicate that the handshake was not finished yet.
+If timeout is set, <tt>conn:dohandshake</tt> can return <tt>nil</tt> followed by <tt>"wantread"</tt> or <tt>"wantwrite"</tt> to indicate that the handshake was not finished yet. <tt>"wantread"</tt> indicates that the operation was not finished because a timeout in the underline TCP connection prevents it of sending data. In the same way, <tt>"wantwrite"</tt> indicates a timeout while receiving information from TCP connection. In these cases, you can use <tt>socket.select</tt> to wait the connection to be ready for reading or writing and call <tt>conn:dohandshake</tt> again to finish the operation.
 
-<tt>"wantread"</tt> indicates that the operation was not finished because a timeout in the underline TCP connection prevents it of sending data. In the same way, <tt>"wantwrite"</tt> indicates a timeout while receiving information from TCP connection. In these cases, you can use <tt>socket.select</tt> to wait the connection to be ready for reading or writing and call <tt>conn:dohandshake</tt> again to finish the operation. For example:
+For example:
  local succ, msg
  conn:settimeout(0)
  while not succ do
@@ -158,3 +146,18 @@ If timeout is set, <tt>conn:dohandshake</tt> can return <tt>nil</tt> followed by
    end
  end
 ----
+
+==== conn:receive([[pattern] [, prefix]]) ====
+
+Reads data from the connection conn, according to the specified read pattern:
+* <tt>'*a'</tt>: reads from the connection until it is closed. No end-of-line translation is performed;
+* <tt>'*l'</tt>: reads a line of text from the connection. The line is terminated by a LF character (ASCII 10), optionally preceded by a CR character (ASCII 13). The CR and LF characters are not included in the returned line. In fact, all CR characters are ignored by the pattern; (This is the default pattern)
+* number: causes the method to read a specified number of bytes from the socket.
+
+The parameter prefix is an optional string to be concatenated to the beginning of any received data before return.
+
+If successful, the method returns the received pattern. In case of error, the method returns <tt>nil</tt> followed by an error message.
+
+Among the error messages, <tt>"closed"</tt> indicates that the connection was closed before the transmission was completed; <tt>"wantread"</tt> and <tt>"wantwrite"</tt> indicates that a timeout occurred during the operation. Also, after the error message, the function returns the partial result of the transmission.
+
+In the case of <tt>"wantread"</tt> or <tt>"wantwrite"</tt> errors, you should wait the connection to be ready for reading or writing, respectively, and call <tt>conn:receive</tt> again.
