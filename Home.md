@@ -70,7 +70,7 @@ Server parameters
 #### Download
  * [luasec-0.4.1.tar.gz](https://github.com/downloads/brunoos/luasec/luasec-0.4.1.tar.gz)
 
-All tests were performed on Linux, Mac OS X, Windows XP, and BSD, using Lua 5.1.4, LuaSocket 2.0.2, and OpenSSL 0.9.8/1.0.0.
+All tests were performed on Linux, Mac OS X, Windows XP, and BSD, using Lua 5.1, LuaSocket 2.0.2, and OpenSSL 0.9.8/1.0.0.
 
 ### License
 LuaSec is available under the same terms and conditions as the Lua language — the MIT license.
