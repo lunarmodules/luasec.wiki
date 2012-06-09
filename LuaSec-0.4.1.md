@@ -1,8 +1,16 @@
 ### Index
+* [ssl.newcontext](#ssl_newcontext)
+* [ssl.wrap](#ssl_wrap)
+* [conn:close](#conn_close)
+* [conn:dohandshake](#conn_dohandshake)
+* [conn:receive](#conn_receive)
+* [conn:send](#conn_send)
+* [conn:settimeout](#conn_settimeout)
+* [conn:want](#conn_want)
 * [https.request](#https_request)
 
-<span id="ssl_newcontext"></span>
-### ssl.newcontext(params)
+***
+### <a id="ssl_newcontext"></a>ssl.newcontext(params)
 
 Creates a context that is used to wrap a TCP connection. In case of errors, the function returns <tt>nil</tt>, followed by an error message.
 
@@ -130,7 +138,7 @@ The field *options* supports:
 Note: you need to check if your version of OpenSSL provides these options.
 
 ***
-### ssl.wrap(sock, params)
+### <a id="ssl_wrap"></a>ssl.wrap(sock, params)
 
 Wraps the TCP connection <tt>sock</tt> and returns a new object that is used to establish a secure session. In case of error, the function returns <tt>nil</tt>, followed by an error message.
 
@@ -139,11 +147,11 @@ Wraps the TCP connection <tt>sock</tt> and returns a new object that is used to 
 Note: <tt>ssl.wrap</tt> invalidates the socket passed as argument. This prevents the garbage collector to close the TCP connection when the socket object is disposed.
 
 ***
-### conn:close()
+### <a id="conn_close"></a>conn:close()
 Closes the connection.
 
 ***
-### conn:dohandshake()
+### <a id="conn_dohandshake"></a>conn:dohandshake()
 
 Performs theTLS/SSL handshake to establesh the secure connection. In case of success, the function returns <tt>true</tt>, otherwise, <tt>false</tt> followed by an error message.
 
@@ -165,7 +173,7 @@ For example:
     end
 
 ***
-### conn:receive(\[[pattern][, prefix]])
+### <a id="conn_receive"></a>conn:receive(\[[pattern][, prefix]])
 
 Reads data from the connection conn, according to the specified read pattern:
 * <tt>'*a'</tt>: reads from the connection until it is closed. No end-of-line translation is performed;
@@ -181,7 +189,7 @@ Among the error messages, <tt>"closed"</tt> indicates that the connection was cl
 In the case of <tt>"wantread"</tt> or <tt>"wantwrite"</tt> errors, you should wait the connection to be ready for reading or writing, respectively, and call <tt>conn:receive</tt> again.
 
 ***
-### conn:send(data \[, i [, j]])
+### <a id="conn_send"></a>conn:send(data \[, i [, j]])
 
 Sends data through the connection.
 
@@ -194,7 +202,7 @@ Among the error messages, <tt>"closed"</tt> indicates that the connection was cl
 In the case of <tt>"wantread"</tt> or <tt>"wantwrite"</tt> errors, you should wait the connection to be ready for reading or writing, respectively, and call <tt>conn:send</tt> again.
 
 ***
-### conn:settimeout(value \[, mode])
+### <a id="conn_settimeout"></a>conn:settimeout(value \[, mode])
 
 Changes the timeout values for the connection. By default, the operations <tt>conn:send</tt>, <tt>conn:receive</tt>, and <tt>conn:dohandshake</tt> will block indefinitely, until the operation completes. When a timeout is set and the specified amount of time has elapsed, the affected methods give up and fail with an error code.
 
@@ -205,7 +213,7 @@ The amount of time to wait is specified as the <tt>value</tt> parameter, in seco
 The <tt>nil</tt> timeout value allows operations to block indefinitely. Negative timeout values have the same effect.
 
 ***
-### conn:want()
+### <a id="conn_want"></a>conn:want()
 
 Informs the reason that triggers the timeout in the last call of <tt>conn:send</tt>, <tt>conn:receive</tt>, or <tt>conn:dohandshake</tt>. The string <tt>"read"</tt> indicates the operation was not performed because the connection was not ready for reading. In the same way, <tt>"write"</tt> indicates the connection was not ready for writing. If the operations were successfully complited, the string <tt>"nothing"</tt> is returned.
 
