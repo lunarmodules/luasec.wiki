@@ -11,9 +11,7 @@
 * https.request
 
 ----
-
-==== ssl.newcontext(params) ====
-<span id="ssl_newcontext">/<span>
+==== ssl.newcontext(params) ==== <span id="ssl_newcontext"></span>
 
 Creates a context that is used to wrap a TCP connection. In case of errors, the function returns <code>nil</code>, followed by an error message.
 
