@@ -191,7 +191,7 @@ The <tt>nil</tt> timeout value allows operations to block indefinitely. Negative
 Informs the reason that triggers the timeout in the last call of <tt>conn:send</tt>, <tt>conn:receive</tt>, or <tt>conn:dohandshake</tt>. The string <tt>"read"</tt> indicates the operation was not performed because the connection was not ready for reading. In the same way, <tt>"write"</tt> indicates the connection was not ready for writing. If the operations were successfully complited, the string <tt>"nothing"</tt> is returned.
 ----
 
-==== https.request(url [, body]) ====
+==== https.request(url [ , body]) ====
 
 This is a simple HTTPS client built on top of LuaSocket's HTTP module. This function creates a custom <tt>create</tt> function, that performs the secure connection with the server, and passes it to LuaSocket.
 
