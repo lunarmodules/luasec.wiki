@@ -13,9 +13,9 @@
 <span id="ssl_newcontext"></span>
 ==== ssl.newcontext(params) ====
 
-Creates a context that is used to wrap a TCP connection. In case of errors, the function returns <code>nil</code>, followed by an error message.
+Creates a context that is used to wrap a TCP connection. In case of errors, the function returns <tt>nil</tt>, followed by an error message.
 
-<code>params</code> is a table that contains parameters to create the context. These parameters can be:
+<tt>params</tt> is a table that contains parameters to create the context. These parameters can be:
 
 {|
 |'''Key'''
@@ -127,9 +127,9 @@ Note: you need to check if your version of OpenSSL provides these options.
 <span id="ssl_wrap"></span>
 ==== ssl.wrap(sock, params) ====
 
-Wraps the TCP connection <code>sock</code> and returns a new object that is used to establish a secure session. In case of error, the function returns <code>nil</code>, followed by an error message.
+Wraps the TCP connection <tt>sock</tt> and returns a new object that is used to establish a secure session. In case of error, the function returns <tt>nil</tt>, followed by an error message.
 
-<code>ssl.wrap</code> needs a context, which provides parameters such as protocol, certificate, key, etc., in order to create the new connection object. You can provide a already created context in <code>params</code> or a table with the parameters. In this case, <code>ssl.wrap</code> calls <code>ssl.newcontext</code> to obtain the context.
+<tt>ssl.wrap</tt> needs a context, which provides parameters such as protocol, certificate, key, etc., in order to create the new connection object. You can provide a already created context in <tt>params</tt> or a table with the parameters. In this case, <tt>ssl.wrap</tt> calls <tt>ssl.newcontext</tt> to obtain the context.
 
 Note: ssl.wrap invalidates the socket passed as argument. This prevents the garbage collector to close the TCP connection when the socket object is disposed.
 ----
@@ -140,21 +140,21 @@ Closes the connection.
 <span id="conn_dohandshake"</span>
 ==== conn:dohandshake() ====
 
-Performs theTLS/SSL handshake to establesh the secure connection. In case of success, the function returns <code>true</code>, otherwise, <code>false</code> followed by an error message.
+Performs theTLS/SSL handshake to establesh the secure connection. In case of success, the function returns <tt>true</tt>, otherwise, <tt>false</tt> followed by an error message.
 
-If timeout is set, <code>conn:dohandshake</code> can return <code>nil</code> followed by <code>"wantread"</code> or <code>"wantwrite"</code> to indicate that the handshake was not finished yet.
+If timeout is set, <tt>conn:dohandshake</tt> can return <tt>nil</tt> followed by <tt>"wantread"</tt> or <tt>"wantwrite"</tt> to indicate that the handshake was not finished yet.
 
-<code>"wantread"</code> indicates that the operation was not finished because a timeout in the underline TCP connection prevents it of sending data. In the same way, <code>"wantwrite"</code> indicates a timeout while receiving information from TCP connection. In these cases, you can use <code>socket.select</code> to wait the connection to be ready for reading or writing and call <code>conn:dohandshake</code> again to finish the operation. For example:
-    local succ, msg
-    conn:settimeout(0)
-    while not succ do
-      succ, msg = conn:dohandshake()
-      if msg == "wantread" then
-        socket.select({conn}, nil)
-      elseif msg == "wantwrite" then
-        socket.select(nil, {conn})
-      else
-        -- other errors
-      end
-    end
+<tt>"wantread"</tt> indicates that the operation was not finished because a timeout in the underline TCP connection prevents it of sending data. In the same way, <tt>"wantwrite"</tt> indicates a timeout while receiving information from TCP connection. In these cases, you can use <tt>socket.select</tt> to wait the connection to be ready for reading or writing and call <tt>conn:dohandshake</tt> again to finish the operation. For example:
+ local succ, msg
+ conn:settimeout(0)
+ while not succ do
+   succ, msg = conn:dohandshake()
+   if msg == "wantread" then
+     socket.select({conn}, nil)
+   elseif msg == "wantwrite" then
+     socket.select(nil, {conn})
+   else
+     -- other errors
+   end
+ end
 ----
