@@ -1,5 +1,4 @@
 __NOTOC__
-=== LuaSec ===
 LuaSec is a binding for OpenSSL library to provide TLS/SSL communication. It takes an already established TCP connection and creates a secure session between the peers.
 
 This is a simple example of  a client and server communication using LuaSec:
