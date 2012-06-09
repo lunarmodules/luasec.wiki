@@ -1,6 +1,6 @@
 === Index ===
 
-* [[LuaSec 0.4#ssl_newcontext | ssl.newcontext]]
+* [[LuaSec 0.4#ssl_newcontext|ssl.newcontext]]
 * ssl.wrap
 * conn:close
 * conn:dohandshake
