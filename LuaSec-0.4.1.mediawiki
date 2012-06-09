@@ -76,7 +76,7 @@ The field ''verify'' supports:
 * client_once
 * fail_if_no_peer_cert
 
-The ''field'' options supports:
+The field ''options'' supports:
 * all
 * cipher_server_preference
 * cookie_exchange
