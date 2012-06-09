@@ -1,82 +1,95 @@
-==== ssl.newcontext(params) ====
+### ssl.newcontext(params)
 
 Creates a context that is used to wrap a TCP connection. In case of errors, the function returns <tt>nil</tt>, followed by an error message.
 
 <tt>params</tt> is a table that contains parameters to create the context. These parameters can be:
 
-{|
-|'''Key'''
-|'''Value&nbsp;Type'''
-|'''Value'''
-|'''Mandatory'''
-|-
-|mode
-|String
-|Use "client" or "server".
-|Yes
-|-
-|protocol
-|String
-|"tlsv1": for TLS version 1<br>
+<table>
+<tr>
+<td>Key</td>
+<td>Value Type</td>
+<td>Value</td>
+<td>Mandatory</td>
+</tr>
+<tr>
+<td>mode</td>
+<td>String</td>
+<td>Use "client" or "server".</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>protocol</td>
+<td>String</td>
+<td>"tlsv1": for TLS version 1<br>
 "sslv3": for SSL version 3<br>
 "sslv23": for SSL version 2 and 3
-|Yes
-|-
-|key
-|String
-|Path to the file that contains the key (in PEM format).
-|No
-|-
-|password
-|String / Function
-|Password of the encrypted key, or a callback function that returns it. If the callback does not return a string, a null password is used. 	
-|No
-|-
-|certificate 	
-|String
-|Path to the file that contains the chain certificates. These must be in PEM format and must be sorted starting from the subject's certificate (client or server), followed by intermediate CA certificates if applicable, and ending at the highest level CA. 	
-|No
-|-
-|cafile 	
-|String
-|Path to the file that contains a set of trusting certificates (in PEM format).
-|No
-|-
-|capath 	
-|String
-|Path to the directory that constains a set of files with trusting certificates.
-|No
-|-
-|verify 	
-|String / Table
-|Options used to verify the certificates. Use an array of strings for multiple options.
-|No
-|-
-|options 	
-|String / Table
-|Options to change the behaviour of the OpenSSL library. Use an array of strings for multiple options.
-|No
-|-
-|ciphers 	
-|String
-|The list of ciphers to be used in the connection.
-|No
-|-
-|depth 	
-|Number
-|Maximum depth in the certificate chain verification.
-|No
-|}
+</td>
+<td>Yes</td>
+</tr>
+<td>key</td>
+<td>String</td>
+<td>Path to the file that contains the key (in PEM format).</td>
+<td>No</td>
+</tr>
+<tr>
+<td>password</td>
+<td>String / Function</td>
+<td>Password of the encrypted key, or a callback function that returns it. If the callback does not return a string, a null password is used.</td>
+<td>No</td>
+</tr>
+<tr>
+<td>certificate</td>
+<td>String</td>
+<td>Path to the file that contains the chain certificates. These must be in PEM format and must be sorted starting from the subject's certificate (client or server), followed by intermediate CA certificates if applicable, and ending at the highest level CA.</td>
+<td>No</td>
+</tr>
+<tr>
+<td>cafile</td>
+<td>String</td>
+<td>Path to the file that contains a set of trusting certificates (in PEM format).</td>
+<td>No</td>
+</tr>
+<tr>
+<td>capath</td>
+<td>String</td>
+<td>Path to the directory that constains a set of files with trusting certificates.</td>
+<td>No</td>
+</tr>
+<tr>
+<td>verify</td>
+<td>String / Table</td>
+<td>Options used to verify the certificates. Use an array of strings for multiple options.</td>
+<td>No</td>
+</tr>
+<tr>
+<td>options</td>
+<td>String / Table</td>
+<td>Options to change the behaviour of the OpenSSL library. Use an array of strings for multiple options.</td>
+<td>No</td>
+</tr>
+<tr>
+<td>ciphers</td>
+<td>String</td>
+<td>The list of ciphers to be used in the connection.</td>
+<td>No</td>
+</tr>
+<tr>
+<td>depth</td>
+<td>Number</td>
+<td>Maximum depth in the certificate chain verification.</td>
+<td>No</td>
+</tr>
+</table>
 
-Please, see [http://www.openssl.org/docs/ OpenSSL documentation] for more information.
+Please, see [OpenSSL documentation](http://www.openssl.org/docs/) for more information.
 
-The field ''verify'' supports:
+The field *verify* supports:
 * none
 * peer
 * client_once
 * fail_if_no_peer_cert
 
-The field ''options'' supports:
+The field *options* supports:
 * all
 * cipher_server_preference
 * cookie_exchange
@@ -109,44 +122,46 @@ The field ''options'' supports:
 * cisco_anyconnect
 * cryptopro_tlsext_bug
 * no_compression
-Note: you need to check if your version of OpenSSL provides these options.
-----
 
-==== ssl.wrap(sock, params) ====
+Note: you need to check if your version of OpenSSL provides these options.
+
+***
+### ssl.wrap(sock, params)
 
 Wraps the TCP connection <tt>sock</tt> and returns a new object that is used to establish a secure session. In case of error, the function returns <tt>nil</tt>, followed by an error message.
 
 <tt>ssl.wrap</tt> needs a context, which provides parameters such as protocol, certificate, key, etc., in order to create the new connection object. You can provide a already created context in <tt>params</tt> or a table with the parameters. In this case, <tt>ssl.wrap</tt> calls <tt>ssl.newcontext</tt> to obtain the context.
 
 Note: <tt>ssl.wrap</tt> invalidates the socket passed as argument. This prevents the garbage collector to close the TCP connection when the socket object is disposed.
-----
 
-==== conn:close() ====
+***
+### conn:close()
 Closes the connection.
-----
 
-==== conn:dohandshake() ====
+***
+### conn:dohandshake()
 
 Performs theTLS/SSL handshake to establesh the secure connection. In case of success, the function returns <tt>true</tt>, otherwise, <tt>false</tt> followed by an error message.
 
 If timeout is set, <tt>conn:dohandshake</tt> can return <tt>nil</tt> followed by <tt>"wantread"</tt> or <tt>"wantwrite"</tt> to indicate that the handshake was not finished yet. <tt>"wantread"</tt> indicates that the operation was not finished because a timeout in the underline TCP connection prevents it of sending data. In the same way, <tt>"wantwrite"</tt> indicates a timeout while receiving information from TCP connection. In these cases, you can use <tt>socket.select</tt> to wait the connection to be ready for reading or writing and call <tt>conn:dohandshake</tt> again to finish the operation.
 
 For example:
- local succ, msg
- conn:settimeout(0)
- while not succ do
-   succ, msg = conn:dohandshake()
-   if msg == "wantread" then
-     socket.select({conn}, nil)
-   elseif msg == "wantwrite" then
-     socket.select(nil, {conn})
-   else
-     -- other errors
-   end
- end
-----
 
-==== conn:receive([ [pattern] [, prefix] ]) ====
+    local succ, msg
+    conn:settimeout(0)
+    while not succ do
+      succ, msg = conn:dohandshake()
+      if msg == "wantread" then
+        socket.select({conn}, nil)
+      elseif msg == "wantwrite" then
+        socket.select(nil, {conn})
+      else
+        -- other errors
+      end
+    end
+
+***
+### conn:receive(\[[pattern][, prefix]])
 
 Reads data from the connection conn, according to the specified read pattern:
 * <tt>'*a'</tt>: reads from the connection until it is closed. No end-of-line translation is performed;
@@ -160,9 +175,9 @@ If successful, the method returns the received pattern. In case of error, the me
 Among the error messages, <tt>"closed"</tt> indicates that the connection was closed before the transmission was completed; <tt>"wantread"</tt> and <tt>"wantwrite"</tt> indicates that a timeout occurred during the operation. Also, after the error message, the function returns the partial result of the transmission.
 
 In the case of <tt>"wantread"</tt> or <tt>"wantwrite"</tt> errors, you should wait the connection to be ready for reading or writing, respectively, and call <tt>conn:receive</tt> again.
-----
 
-==== conn:send(data [, i [, j]]) ====
+***
+### conn:send(data \[, i [, j]])
 
 Sends data through the connection.
 
@@ -173,9 +188,9 @@ If successful, the method returns the index of the last byte within [i, j] that 
 Among the error messages, <tt>"closed"</tt> indicates that the connection was closed before the transmission was completed; <tt>"wantread"</tt> and <tt>"wantwrite"</tt> indicates that a timeout occured during the operation.
 
 In the case of <tt>"wantread"</tt> or <tt>"wantwrite"</tt> errors, you should wait the connection to be ready for reading or writing, respectively, and call <tt>conn:send</tt> again.
-----
 
-==== conn:settimeout(value [, mode]) ====
+***
+### conn:settimeout(value \[, mode])
 
 Changes the timeout values for the connection. By default, the operations <tt>conn:send</tt>, <tt>conn:receive</tt>, and <tt>conn:dohandshake</tt> will block indefinitely, until the operation completes. When a timeout is set and the specified amount of time has elapsed, the affected methods give up and fail with an error code.
 
@@ -184,37 +199,39 @@ The amount of time to wait is specified as the <tt>value</tt> parameter, in seco
 * <tt>'t'</tt>: total timeout. Specifies the upper limit on the amount of time LuaSec can block a Lua script before returning from a call.
 
 The <tt>nil</tt> timeout value allows operations to block indefinitely. Negative timeout values have the same effect.
-----
 
-==== conn:want() ====
+***
+### conn:want()
 
 Informs the reason that triggers the timeout in the last call of <tt>conn:send</tt>, <tt>conn:receive</tt>, or <tt>conn:dohandshake</tt>. The string <tt>"read"</tt> indicates the operation was not performed because the connection was not ready for reading. In the same way, <tt>"write"</tt> indicates the connection was not ready for writing. If the operations were successfully complited, the string <tt>"nothing"</tt> is returned.
-----
 
-==== https.request(url [ , body]) ====
+***
+### https.request(url \[ , body])
 
 This is a simple HTTPS client built on top of LuaSocket's HTTP module. This function creates a custom <tt>create</tt> function, that performs the secure connection with the server, and passes it to LuaSocket.
 
 If <tt>url</tt> is a table, it should contain an union of LuaSocket's HTTP options and LuaSec configuration. However, the current implementation does not support proxy nor URL redirection, so the fields <tt>redirect</tt> and proxy are not supported in <tt>url</tt>. Also, setting <tt>http.PROXY</tt> is not permitted.
 
 In the case <tt>url</tt> is a string, the module uses the following default configuration to establish the connection:
- default = {
-   protocol = "tlsv1",
-   options = "all",
-   verify = "none",
- }
+
+    default = {
+      protocol = "tlsv1",
+      options = "all",
+      verify = "none",
+    }
 
 The parameter <tt>body</tt> is an optional string sent as request body.
 
 In case of failure, <tt>https.requet</tt> returns <tt>nil</tt> followed by an error message. In case of success, if <tt>url</tt> is a string, the function returns the response's body, status code, headers, and status line. If <tt>url</tt> is a table, the function returns the same results, except the response's body is replaced by the value 1.
 
 For example:
- local res, code, headers, status = https.request("https://www.site.com.br")
- 
- local one, code, headers, status = https.request {
-   url = "https://www.site.com.br",
-   sink = ltn12.sink.file(io.stdout),
-   protocol = "tlsv1",
-   options = "all",
-   verify = "none",
- }
+
+    local res, code, headers, status = https.request("https://www.site.com.br")
+    
+    local one, code, headers, status = https.request {
+      url = "https://www.site.com.br",
+      sink = ltn12.sink.file(io.stdout),
+      protocol = "tlsv1",
+      options = "all",
+      verify = "none",
+    }
