@@ -118,7 +118,7 @@ Wraps the TCP connection <tt>sock</tt> and returns a new object that is used to 
 
 <tt>ssl.wrap</tt> needs a context, which provides parameters such as protocol, certificate, key, etc., in order to create the new connection object. You can provide a already created context in <tt>params</tt> or a table with the parameters. In this case, <tt>ssl.wrap</tt> calls <tt>ssl.newcontext</tt> to obtain the context.
 
-Note: ssl.wrap invalidates the socket passed as argument. This prevents the garbage collector to close the TCP connection when the socket object is disposed.
+Note: <tt>ssl.wrap</tt> invalidates the socket passed as argument. This prevents the garbage collector to close the TCP connection when the socket object is disposed.
 ----
 
 ==== conn:close() ====
