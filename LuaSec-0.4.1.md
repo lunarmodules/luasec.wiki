@@ -195,7 +195,7 @@ Sends data through the connection.
 
 <tt>data</tt> is the string to be sent. The optional arguments <tt>i</tt> and <tt>j</tt> work exactly like the standard <tt>string.sub</tt> Lua function to allow the selection of a substring to be sent.
 
-If successful, the method returns the index of the last byte within [i, j] that has been sent. Notice that, if <tt>i</tt> is 1 or absent, this is effectively the total number of bytes sent. In case of error, the method returns <tt>nil</tt>, followed by an error message and the index of the last byte within <tt>[i, j]</tt> that has been sent. You might want to try again from the byte following that. 
+If successful, the method returns the index of the last byte within <tt>[i, j]</tt> that has been sent. Notice that, if <tt>i</tt> is 1 or absent, this is effectively the total number of bytes sent. In case of error, the method returns <tt>nil</tt>, followed by an error message and the index of the last byte within <tt>[i, j]</tt> that has been sent. You might want to try again from the byte following that. 
 
 Among the error messages, <tt>"closed"</tt> indicates that the connection was closed before the transmission was completed; <tt>"wantread"</tt> and <tt>"wantwrite"</tt> indicates that a timeout occured during the operation.
 
