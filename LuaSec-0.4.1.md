@@ -1,3 +1,7 @@
+### Index
+* [https.request](/luasec/wiki/LuaSec-0.4.1#https_request)
+
+<span id="ssl_newcontext"></span>
 ### ssl.newcontext(params)
 
 Creates a context that is used to wrap a TCP connection. In case of errors, the function returns <tt>nil</tt>, followed by an error message.
@@ -206,6 +210,7 @@ The <tt>nil</tt> timeout value allows operations to block indefinitely. Negative
 Informs the reason that triggers the timeout in the last call of <tt>conn:send</tt>, <tt>conn:receive</tt>, or <tt>conn:dohandshake</tt>. The string <tt>"read"</tt> indicates the operation was not performed because the connection was not ready for reading. In the same way, <tt>"write"</tt> indicates the connection was not ready for writing. If the operations were successfully complited, the string <tt>"nothing"</tt> is returned.
 
 ***
+<span id="https_request"></span>
 ### https.request(url \[ , body])
 
 This is a simple HTTPS client built on top of LuaSocket's HTTP module. This function creates a custom <tt>create</tt> function, that performs the secure connection with the server, and passes it to LuaSocket.
