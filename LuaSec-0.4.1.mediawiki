@@ -189,3 +189,32 @@ The <tt>nil</tt> timeout value allows operations to block indefinitely. Negative
 ==== conn:want() ====
 
 Informs the reason that triggers the timeout in the last call of <tt>conn:send</tt>, <tt>conn:receive</tt>, or <tt>conn:dohandshake</tt>. The string <tt>"read"</tt> indicates the operation was not performed because the connection was not ready for reading. In the same way, <tt>"write"</tt> indicates the connection was not ready for writing. If the operations were successfully complited, the string <tt>"nothing"</tt> is returned.
+----
+
+==== https.request(url [, body]) ====
+
+This is a simple HTTPS client built on top of LuaSocket's HTTP module. This function creates a custom <tt>create</tt> function, that performs the secure connection with the server, and passes it to LuaSocket.
+
+If <tt>url</tt> is a table, it should contain an union of LuaSocket's HTTP options and LuaSec configuration. However, the current implementation does not support proxy nor URL redirection, so the fields <tt>redirect</tt> and proxy are not supported in <tt>url</tt>. Also, setting <tt>http.PROXY</tt> is not permitted.
+
+In the case <tt>url</tt> is a string, the module uses the following default configuration to establish the connection:
+ default = {
+   protocol = "tlsv1",
+   options = "all",
+   verify = "none",
+ }
+
+The parameter <tt>body</tt> is an optional string sent as request body.
+
+In case of failure, <tt>https.requet</tt> returns <tt>nil</tt> followed by an error message. In case of success, if <tt>url</tt> is a string, the function returns the response's body, status code, headers, and status line. If <tt>url</tt> is a table, the function returns the same results, except the response's body is replaced by the value 1.
+
+For example:
+ local res, code, headers, status = https.request("https://www.site.com.br")
+ 
+ local one, code, headers, status = https.request {
+   url = "https://www.site.com.br",
+   sink = ltn12.sink.file(io.stdout),
+   protocol = "tlsv1",
+   options = "all",
+   verify = "none",
+ }
