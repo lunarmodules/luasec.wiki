@@ -1,0 +1,21 @@
+=== Index ===
+
+* [[LuaSec 0.4#ssl_newcontext | ssl.newcontext]]
+* ssl.wrap
+* conn:close
+* conn:dohandshake
+* conn:receive
+* conn:send
+* conn:settimeout
+* conn:want
+* https.request
+
+----
+
+==== ssl.newcontext(params) ====
+<span id="ssl_newcontext"></span>
+
+Creates a context that is used to wrap a TCP connection. In case of errors, the function returns <code>nil</code>, followed by an error message.
+
+<code>params</code> is a table that contains parameters to create the context. These parameters can be:
+
