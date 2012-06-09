@@ -1,6 +1,6 @@
 === Index ===
 
-* [[LuaSec 0.4#wiki-sslnewcontext|ssl.newcontext]]
+* [[LuaSec 0.4#wiki-sslnewcontextparams|ssl.newcontext]]
 * ssl.wrap
 * conn:close
 * conn:dohandshake
@@ -12,10 +12,81 @@
 
 ----
 
-==== ssl.newcontext ====
-''ssl.newcontext(params)''
+==== ssl.newcontext(params) ====
 
 Creates a context that is used to wrap a TCP connection. In case of errors, the function returns <code>nil</code>, followed by an error message.
 
 <code>params</code> is a table that contains parameters to create the context. These parameters can be:
 
+{|
+|''Key''
+|Apple
+|-
+|Bread
+|Pie
+|-
+|Butter
+|Ice cream 
+|}
+
+{|
+|Key
+|Value Type
+|Value
+|Mandatory
+|-
+|mode
+|String
+|Use "client" or "server".
+|Yes
+|-
+|protocol
+|String
+|"tlsv1": for TLS version 1 "sslv3": for SSL version 3 "sslv23": for SSL version 2 and 3
+|Yes
+|-
+|key
+|String
+|Path to the file that contains the key (in PEM format).
+|No
+|-
+|password
+|String / Function
+|Password of the encrypted key, or a callback function that returns it. If the callback does not return a string, a null password is used. 	
+|No
+|-
+|certificate 	
+|String
+|Path to the file that contains the chain certificates. These must be in PEM format and must be sorted starting from the subject's certificate (client or server), followed by intermediate CA certificates if applicable, and ending at the highest level CA. 	
+|No
+|-
+|cafile 	
+|String
+|Path to the file that contains a set of trusting certificates (in PEM format).
+|No
+|-
+|capath 	
+|String
+|Path to the directory that constains a set of files with trusting certificates.
+|No
+|-
+|verify 	
+|String / Table
+|Options used to verify the certificates. Use an array of strings for multiple options.
+|No
+|-
+|options 	
+|String / Table
+|Options to change the behaviour of the OpenSSL library. Use an array of strings for multiple options.
+|No
+|-
+|ciphers 	
+|String
+|The list of ciphers to be used in the connection.
+|No
+|-
+|depth 	
+|Number
+|Maximum depth in the certificate chain verification.
+|No
+|}
