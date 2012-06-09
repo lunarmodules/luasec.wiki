@@ -7,7 +7,9 @@
 * conn:settimeout
 * conn:want
 * https.request
+
 ----
+
 <span id="ssl_newcontext"></span>
 ==== ssl.newcontext(params) ====
 
@@ -142,7 +144,7 @@ Performs theTLS/SSL handshake to establesh the secure connection. In case of suc
 
 If timeout is set, <code>conn:dohandshake</code> can return <code>nil</code> followed by <code>"wantread"</code> or <code>"wantwrite"</code> to indicate that the handshake was not finished yet.
 
-<code>"wantread"</code> indicates that the operation was not finished because a timeout in the underline TCP connection prevents it of sending data. In the same way, <code>"wantwrite</code> indicates a timeout while receiving information from TCP connection. In these cases, you can use <code>socket.select</code> to wait the connection to be ready for reading or writing and call <code>conn:dohandshake</code> again to finish the operation. For example:
+<code>"wantread"</code> indicates that the operation was not finished because a timeout in the underline TCP connection prevents it of sending data. In the same way, <code>"wantwrite"</code> indicates a timeout while receiving information from TCP connection. In these cases, you can use <code>socket.select</code> to wait the connection to be ready for reading or writing and call <code>conn:dohandshake</code> again to finish the operation. For example:
     local succ, msg
     conn:settimeout(0)
     while not succ do
