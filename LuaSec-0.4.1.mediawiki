@@ -147,7 +147,7 @@ For example:
  end
 ----
 
-==== conn:receive([[pattern] [, prefix]]) ====
+==== conn:receive(<nowiki>[[pattern] [, prefix]]</nowiki>) ====
 
 Reads data from the connection conn, according to the specified read pattern:
 * <tt>'*a'</tt>: reads from the connection until it is closed. No end-of-line translation is performed;
