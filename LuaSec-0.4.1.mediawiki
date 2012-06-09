@@ -1,6 +1,6 @@
 === Index ===
 
-* [[LuaSec 0.4#wiki-sslnewcontextparams|ssl.newcontext]]
+* [[LuaSec 0.4.1#wiki-sslnewcontext|ssl.newcontext]]
 * ssl.wrap
 * conn:close
 * conn:dohandshake
@@ -13,6 +13,7 @@
 ----
 
 ==== ssl.newcontext(params) ====
+<span id="ssl_newcontext">/<span>
 
 Creates a context that is used to wrap a TCP connection. In case of errors, the function returns <code>nil</code>, followed by an error message.
 
@@ -125,3 +126,10 @@ The ''field'' options supports:
 * no_compression
 Note: you need to check if your version of OpenSSL provides these options.
 ----
+==== ssl.wrap(sock, params) ====
+
+Wraps the TCP connection <code>sock</code> and returns a new object that is used to establish a secure session. In case of error, the function returns <code>nil</code>, followed by an error message.
+
+<code>ssl.wrap</code> needs a context, which provides parameters such as protocol, certificate, key, etc., in order to create the new connection object. You can provide a already created context in <code>params</code> or a table with the parameters. In this case, <code>ssl.wrap</code> calls <code>ssl.newcontext</code> to obtain the context.
+
+Note: ssl.wrap invalidates the socket passed as argument. This prevents the garbage collector to close the TCP connection when the socket object is disposed.
