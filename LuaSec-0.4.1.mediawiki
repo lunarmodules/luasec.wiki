@@ -19,21 +19,10 @@ Creates a context that is used to wrap a TCP connection. In case of errors, the 
 <code>params</code> is a table that contains parameters to create the context. These parameters can be:
 
 {|
-|''Key''
-|Apple
-|-
-|Bread
-|Pie
-|-
-|Butter
-|Ice cream 
-|}
-
-{|
-|Key
-|Value Type
-|Value
-|Mandatory
+|'''Key'''
+|'''Value&nbsp;Type'''
+|'''Value'''
+|'''Mandatory'''
 |-
 |mode
 |String
@@ -42,7 +31,9 @@ Creates a context that is used to wrap a TCP connection. In case of errors, the 
 |-
 |protocol
 |String
-|"tlsv1": for TLS version 1 "sslv3": for SSL version 3 "sslv23": for SSL version 2 and 3
+|"tlsv1": for TLS version 1<br>
+"sslv3": for SSL version 3<br>
+"sslv23": for SSL version 2 and 3
 |Yes
 |-
 |key
@@ -90,3 +81,47 @@ Creates a context that is used to wrap a TCP connection. In case of errors, the 
 |Maximum depth in the certificate chain verification.
 |No
 |}
+
+Please, see [http://www.openssl.org/docs/ OpenSSL documentation] for more information.
+
+The field ''verify'' supports:
+* none
+* peer
+* client_once
+* fail_if_no_peer_cert
+
+The ''field'' options supports:
+* all
+* cipher_server_preference
+* cookie_exchange
+* dont_insert_empty_fragments
+* ephemeral_rsa
+* microsoft_big_sslv3_buffer
+* microsoft_sess_id_bug
+* msie_sslv2_rsa_padding
+* netscape_ca_dn_bug
+* netscape_challenge_bug
+* netscape_demo_cipher_change_bug
+* netscape_reuse_cipher_change_bug
+* no_query_mtu
+* no_session_resumption_on_renegotiation
+* no_sslv2
+* no_sslv3
+* no_ticket
+* no_tlsv1
+* pkcs1_check_1
+* pkcs1_check_2
+* single_dh_use
+* single_ecdh_use
+* ssleay_080_client_dh_bug
+* sslref2_reuse_cert_type_bug
+* tls_block_padding_bug
+* tls_d5_bug
+* tls_rollback_bug
+* allow_unsafe_legacy_renegotiation
+* legacy_server_connect
+* cisco_anyconnect
+* cryptopro_tlsext_bug
+* no_compression
+Note: you need to check if your version of OpenSSL provides these options.
+----
