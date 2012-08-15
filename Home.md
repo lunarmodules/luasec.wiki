@@ -72,7 +72,7 @@ Server parameters
 
 All tests were performed on Linux, Mac OS X, Windows XP, and BSD, using Lua 5.1, LuaSocket 2.0.2, and OpenSSL 0.9.8/1.0.0.
 
-### Reference
+### API Reference
 * [LuaSec 0.4.1](/brunoos/luasec/wiki/LuaSec-0.4.1)
 
 ### License
