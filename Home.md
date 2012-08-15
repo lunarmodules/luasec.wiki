@@ -76,7 +76,7 @@ All tests were performed on Linux, Mac OS X, Windows XP, and BSD, using Lua 5.1,
 * [LuaSec 0.4.1](/brunoos/luasec/wiki/LuaSec-0.4.1)
 
 ### License
-LuaSec is available under the same terms and conditions as the Lua language — the MIT license.
+LuaSec is available under the same [terms and conditions](http://www.lua.org/copyright.html) as the Lua language — the MIT license.
 
 ### Contact
 * brunoos . silvestre at gmail . com
