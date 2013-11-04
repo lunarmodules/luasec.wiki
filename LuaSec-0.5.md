@@ -1,0 +1,323 @@
+### Index
+* [ssl.newcontext](#ssl_newcontext)
+* [ssl.wrap](#ssl_wrap)
+* [conn:close](#conn_close)
+* [conn:dohandshake](#conn_dohandshake)
+* [conn:info](#conn_info)
+* [conn:receive](#conn_receive)
+* [conn:send](#conn_send)
+* [conn:settimeout](#conn_settimeout)
+* [conn:want](#conn_want)
+* [x509.load](#x509_load)
+* [cert:digest](#cert_digest)
+* [cert:extensions](#cert_extensions)
+* [cert:issuer](#cert_issuer)
+* [cert:notbefore](#cert_notbefore)
+* [cert:notafter](#cert_notafter)
+* [cert:pem](#cert_pem)
+* [cert:serial](#cert_serial)
+* [cert:setencode](#cert_setencode)
+* [cert:subject](#cert_subject)
+* [cert:validat](#cert_validat)
+* [https.request](#https_request)
+
+***
+### <a id="ssl_newcontext"></a>ssl.newcontext(params)
+
+Creates a context that is used to wrap a TCP connection. In case of errors, the function returns <tt>nil</tt>, followed by an error message.
+
+<tt>params</tt> is a table that contains parameters to create the context. These parameters can be:
+
+<table>
+<tr>
+<td>Key</td>
+<td>Value Type</td>
+<td>Value</td>
+<td>Mandatory</td>
+</tr>
+<tr>
+<td>mode</td>
+<td>String</td>
+<td>Use "client" or "server".</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>protocol</td>
+<td>String</td>
+<td>"tlsv1": for TLS version 1<br>
+"tlsv1_1": for TLS version 1.1<br>
+"tlsv1_2": for TLS version 1.2<br>
+"sslv3": for SSL version 3<br>
+"sslv23": for SSL version 2 and 3
+</td>
+<td>Yes</td>
+</tr>
+<td>key</td>
+<td>String</td>
+<td>Path to the file that contains the key (in PEM format).</td>
+<td>No</td>
+</tr>
+<tr>
+<td>password</td>
+<td>String / Function</td>
+<td>Password of the encrypted key, or a callback function that returns it. If the callback does not return a string, a null password is used.</td>
+<td>No</td>
+</tr>
+<tr>
+<td>certificate</td>
+<td>String</td>
+<td>Path to the file that contains the chain certificates. These must be in PEM format and must be sorted starting from the subject's certificate (client or server), followed by intermediate CA certificates if applicable, and ending at the highest level CA.</td>
+<td>No</td>
+</tr>
+<tr>
+<td>cafile</td>
+<td>String</td>
+<td>Path to the file that contains a set of trusting certificates (in PEM format).</td>
+<td>No</td>
+</tr>
+<tr>
+<td>capath</td>
+<td>String</td>
+<td>Path to the directory that constains a set of files with trusting certificates.</td>
+<td>No</td>
+</tr>
+<tr>
+<td>verify</td>
+<td>String / Table</td>
+<td>Options used to verify the certificates. Use an array of strings for multiple options.</td>
+<td>No</td>
+</tr>
+<tr>
+<td>options</td>
+<td>String / Table</td>
+<td>Options to change the behaviour of the OpenSSL library. Use an array of strings for multiple options.</td>
+<td>No</td>
+</tr>
+<tr>
+<td>ciphers</td>
+<td>String</td>
+<td>The list of ciphers to be used in the connection.</td>
+<td>No</td>
+</tr>
+<tr>
+<td>depth</td>
+<td>Number</td>
+<td>Maximum depth in the certificate chain verification.</td>
+<td>No</td>
+</tr>
+<tr>
+<td>dhparam</td>
+<td>Function</td>
+<td>Load the DH parameters.</td>
+<td>No</td>
+</tr>
+<tr>
+<td>curve</td>
+<td>String</td>
+<td>Select the elliptic curve.</td>
+<td>No</td>
+</tr>
+<tr>
+<td>verifyext</td>
+<td>String / Table</td>
+<td>Options for handshake.</td>
+<td>No</td>
+</tr>
+</table>
+
+Please, see [OpenSSL documentation](http://www.openssl.org/docs/) for more information.
+
+The field *verify* supports:
+* none
+* peer
+* client_once
+* fail_if_no_peer_cert
+
+The field *verifyext* supports:
+* lsec_continue
+* lsec_ignore_purpose
+* crl_check
+* crl_check_chain
+
+The field *options* supports:
+* all
+* cipher_server_preference
+* cookie_exchange
+* dont_insert_empty_fragments
+* ephemeral_rsa
+* microsoft_big_sslv3_buffer
+* microsoft_sess_id_bug
+* msie_sslv2_rsa_padding
+* netscape_ca_dn_bug
+* netscape_challenge_bug
+* netscape_demo_cipher_change_bug
+* netscape_reuse_cipher_change_bug
+* no_query_mtu
+* no_session_resumption_on_renegotiation
+* no_sslv2
+* no_sslv3
+* no_ticket
+* no_tlsv1
+* pkcs1_check_1
+* pkcs1_check_2
+* single_dh_use
+* single_ecdh_use
+* ssleay_080_client_dh_bug
+* sslref2_reuse_cert_type_bug
+* tls_block_padding_bug
+* tls_d5_bug
+* tls_rollback_bug
+* allow_unsafe_legacy_renegotiation
+* legacy_server_connect
+* cisco_anyconnect
+* cryptopro_tlsext_bug
+* no_compression
+
+Note: you need to check if your version of OpenSSL provides these options.
+
+***
+### <a id="ssl_wrap"></a>ssl.wrap(sock, params)
+
+Wraps the TCP connection <tt>sock</tt> and returns a new object that is used to establish a secure session. In case of error, the function returns <tt>nil</tt>, followed by an error message.
+
+<tt>ssl.wrap</tt> needs a context, which provides parameters such as protocol, certificate, key, etc., in order to create the new connection object. You can provide a already created context in <tt>params</tt> or a table with the parameters. In this case, <tt>ssl.wrap</tt> calls <tt>ssl.newcontext</tt> to obtain the context.
+
+Note: <tt>ssl.wrap</tt> invalidates the socket passed as argument. This prevents the garbage collector to close the TCP connection when the socket object is disposed.
+
+***
+### <a id="conn_close"></a>conn:close()
+Closes the connection.
+
+***
+### <a id="conn_dohandshake"></a>conn:dohandshake()
+
+Performs theTLS/SSL handshake to establesh the secure connection. In case of success, the function returns <tt>true</tt>, otherwise, <tt>false</tt> followed by an error message.
+
+If timeout is set, <tt>conn:dohandshake</tt> can return <tt>nil</tt> followed by <tt>"wantread"</tt> or <tt>"wantwrite"</tt> to indicate that the handshake was not finished yet. <tt>"wantread"</tt> indicates that the operation was not finished because a timeout in the underline TCP connection prevents it of sending data. In the same way, <tt>"wantwrite"</tt> indicates a timeout while receiving information from TCP connection. In these cases, you can use <tt>socket.select</tt> to wait the connection to be ready for reading or writing and call <tt>conn:dohandshake</tt> again to finish the operation.
+
+For example:
+
+    local succ, msg
+    conn:settimeout(0)
+    while not succ do
+      succ, msg = conn:dohandshake()
+      if msg == "wantread" then
+        socket.select({conn}, nil)
+      elseif msg == "wantwrite" then
+        socket.select(nil, {conn})
+      else
+        -- other errors
+      end
+    end
+
+***
+### <a id="conn_info"></a>conn:info()
+
+***
+### <a id="conn_receive"></a>conn:receive(\[[pattern][, prefix]])
+
+Reads data from the connection conn, according to the specified read pattern:
+* <tt>'*a'</tt>: reads from the connection until it is closed. No end-of-line translation is performed;
+* <tt>'*l'</tt>: reads a line of text from the connection. The line is terminated by a LF character (ASCII 10), optionally preceded by a CR character (ASCII 13). The CR and LF characters are not included in the returned line. In fact, all CR characters are ignored by the pattern. This is the default pattern;
+* number: causes the method to read a specified number of bytes from the socket.
+
+The parameter prefix is an optional string to be concatenated to the beginning of any received data before return.
+
+If successful, the method returns the received pattern. In case of error, the method returns <tt>nil</tt> followed by an error message.
+
+Among the error messages, <tt>"closed"</tt> indicates that the connection was closed before the transmission was completed; <tt>"wantread"</tt> and <tt>"wantwrite"</tt> indicates that a timeout occurred during the operation. Also, after the error message, the function returns the partial result of the transmission.
+
+In the case of <tt>"wantread"</tt> or <tt>"wantwrite"</tt> errors, you should wait the connection to be ready for reading or writing, respectively, and call <tt>conn:receive</tt> again.
+
+***
+### <a id="conn_send"></a>conn:send(data \[, i [, j]])
+
+Sends data through the connection.
+
+<tt>data</tt> is the string to be sent. The optional arguments <tt>i</tt> and <tt>j</tt> work exactly like the standard <tt>string.sub</tt> Lua function to allow the selection of a substring to be sent.
+
+If successful, the method returns the index of the last byte within <tt>[i, j]</tt> that has been sent. Notice that, if <tt>i</tt> is 1 or absent, this is effectively the total number of bytes sent. In case of error, the method returns <tt>nil</tt>, followed by an error message and the index of the last byte within <tt>[i, j]</tt> that has been sent. You might want to try again from the byte following that. 
+
+Among the error messages, <tt>"closed"</tt> indicates that the connection was closed before the transmission was completed; <tt>"wantread"</tt> and <tt>"wantwrite"</tt> indicates that a timeout occured during the operation.
+
+In the case of <tt>"wantread"</tt> or <tt>"wantwrite"</tt> errors, you should wait the connection to be ready for reading or writing, respectively, and call <tt>conn:send</tt> again.
+
+***
+### <a id="conn_settimeout"></a>conn:settimeout(value \[, mode])
+
+Changes the timeout values for the connection. By default, the operations <tt>conn:send</tt>, <tt>conn:receive</tt>, and <tt>conn:dohandshake</tt> will block indefinitely, until the operation completes. When a timeout is set and the specified amount of time has elapsed, the affected methods give up and fail with an error code.
+
+The amount of time to wait is specified as the <tt>value</tt> parameter, in seconds. There are two timeout modes and both can be used together for fine tuning:
+* <tt>'b'</tt>: block timeout. Specifies the upper limit on the amount of time LuaSec can be blocked by the operating system while waiting for completion of any single I/O operation. This is the default mode;
+* <tt>'t'</tt>: total timeout. Specifies the upper limit on the amount of time LuaSec can block a Lua script before returning from a call.
+
+The <tt>nil</tt> timeout value allows operations to block indefinitely. Negative timeout values have the same effect.
+
+***
+### <a id="conn_want"></a>conn:want()
+
+Informs the reason that triggers the timeout in the last call of <tt>conn:send</tt>, <tt>conn:receive</tt>, or <tt>conn:dohandshake</tt>. The string <tt>"read"</tt> indicates the operation was not performed because the connection was not ready for reading. In the same way, <tt>"write"</tt> indicates the connection was not ready for writing. If the operations were successfully complited, the string <tt>"nothing"</tt> is returned.
+
+***
+### <a id="x509_load"></a>x509.load(str)
+
+***
+### <a id="cert_digest"></a>cert:digest()
+
+***
+### <a id="cert_extensions"></a>cert:extensions()
+
+***
+### <a id="cert_issuer"></a>cert:issuer()
+
+***
+### <a id="cert_notbefore"></a>cert:notbefore()
+
+***
+### <a id="cert_notafter"></a>cert:notafter()
+
+***
+### <a id="cert_pem"></a>cert:pem()
+
+***
+### <a id="cert_serial"></a>cert:serial()
+
+***
+### <a id="cert_setencode"></a>cert:setencode(e)
+
+***
+### <a id="cert_subject"></a>cert:subject()
+
+***
+### <a id="cert_validat"></a>cert:validat(t)
+
+***
+### <a id="https_request"></a>https.request(url \[ , body])
+
+This is a simple HTTPS client built on top of LuaSocket's HTTP module. This function creates a custom <tt>create</tt> function, that performs the secure connection with the server, and passes it to LuaSocket.
+
+If <tt>url</tt> is a table, it should contain an union of LuaSocket's HTTP options and LuaSec configuration. However, the current implementation does not support proxy nor URL redirection, so the fields <tt>redirect</tt> and proxy are not supported in <tt>url</tt>. Also, setting <tt>http.PROXY</tt> is not permitted.
+
+In the case <tt>url</tt> is a string, the module uses the following default configuration to establish the connection:
+
+    default = {
+      protocol = "tlsv1",
+      options = "all",
+      verify = "none",
+    }
+
+The parameter <tt>body</tt> is an optional string sent as request body.
+
+In case of failure, <tt>https.requet</tt> returns <tt>nil</tt> followed by an error message. In case of success, if <tt>url</tt> is a string, the function returns the response's body, status code, headers, and status line. If <tt>url</tt> is a table, the function returns the same results, except the response's body is replaced by the value 1.
+
+For example:
+
+    local res, code, headers, status = https.request("https://www.site.com.br")
+    
+    local one, code, headers, status = https.request {
+      url = "https://www.site.com.br",
+      sink = ltn12.sink.file(io.stdout),
+      protocol = "tlsv1",
+      options = "all",
+      verify = "none",
+    }
