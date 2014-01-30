@@ -68,11 +68,11 @@ Server parameters
     }
 
 ### Download
+* [luasec-0.5.tar.gz](https://github.com/brunoos/luasec/archive/luasec-0.5.tar.gz)
 * [luasec-0.4.1.tar.gz](https://github.com/brunoos/luasec/archive/luasec-0.4.1.tar.gz)
 
-All tests were performed on Linux, Mac OS X, Windows XP, and BSD, using Lua 5.1, LuaSocket 2.0.2, and OpenSSL 0.9.8/1.0.0.
-
 ### API Reference
+* [LuaSec 0.5](/brunoos/luasec/wiki/LuaSec-0.5)
 * [LuaSec 0.4.1](/brunoos/luasec/wiki/LuaSec-0.4.1)
 
 ### License
