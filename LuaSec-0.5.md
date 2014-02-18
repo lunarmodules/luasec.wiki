@@ -236,7 +236,21 @@ For example:
     end
 
 ***
-### <a id="conn_info"></a>conn:info()
+### <a id="conn_info"></a>conn:info([field])
+
+If <tt>field</tt> is omitted, this function returns a table with information about the connection.
+* algbits
+* authentication
+* bits
+* cipher
+* compression
+* encryption
+* export
+* key
+* mac
+* protocol
+
+If <tt>field</tt> is present, this function returns its value only.
 
 ***
 ### <a id="conn_receive"></a>conn:receive(\[[pattern][, prefix]])
