@@ -38,17 +38,24 @@ Creates a context that is used to wrap a TCP connection. In case of errors, the 
 <tr>
 <td>mode</td>
 <td>String</td>
-<td>Use "client" or "server".</td>
+<td><ul>
+<li>"client"</li>
+<li>"server"</li>
+</ul>
+</td>
 <td>Yes</td>
 </tr>
 <tr>
 <td>protocol</td>
 <td>String</td>
-<td>"tlsv1": for TLS version 1<br>
-"tlsv1_1": for TLS version 1.1<br>
-"tlsv1_2": for TLS version 1.2<br>
-"sslv3": for SSL version 3<br>
-"sslv23": for SSL version 2 and 3
+<td>
+<ul>
+<li>"tlsv1": for TLS version 1</li>
+<li>"tlsv1_1": for TLS version 1.1</li>
+<li>"tlsv1_2": for TLS version 1.2</li>
+<li>"sslv3": for SSL version 3</li>
+<li>"sslv23": for SSL version 2 and 3</li>
+</ul>
 </td>
 <td>Yes</td>
 </tr>
@@ -108,7 +115,7 @@ Creates a context that is used to wrap a TCP connection. In case of errors, the 
 <tr>
 <td>dhparam</td>
 <td>Function</td>
-<td>Load the DH parameters.</td>
+<td>This callback function must return the DH parameters, used in the handshake.</td>
 <td>No</td>
 </tr>
 <tr>
@@ -120,7 +127,14 @@ Creates a context that is used to wrap a TCP connection. In case of errors, the 
 <tr>
 <td>verifyext</td>
 <td>String / Table</td>
-<td>Options for handshake.</td>
+<td>Extra options for handshake.
+<ul>
+<li>"lsec_continue": Handshake will not stop if an error occurs.</li>
+<li>"lsec_ignore_purpose": Do not check the "purpose" flag (server/client) of the certificate.</li>
+<li>"crl_check": Verify the leaf certificate against the CRL list.</li>
+<li>"crl_check_chain": Verify all the certificate chain against the CRL list.</li>
+</ul>
+</td>
 <td>No</td>
 </tr>
 </table>
