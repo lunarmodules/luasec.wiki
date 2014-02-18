@@ -91,13 +91,20 @@ Creates a context that is used to wrap a TCP connection. In case of errors, the 
 <tr>
 <td>verify</td>
 <td>String / Table</td>
-<td>Options used to verify the certificates. Use an array of strings for multiple options.</td>
+<td>Options used to verify the certificates. Use an array of strings for multiple options.
+<ul>
+<li>"none"</li>
+<li>"peer"</li>
+<li>"client_once"</li>
+<li>"fail_if_no_peer_cert"</li>
+</ul>
+</td>
 <td>No</td>
 </tr>
 <tr>
 <td>options</td>
 <td>String / Table</td>
-<td>Options to change the behaviour of the OpenSSL library. Use an array of strings for multiple options.</td>
+<td>Options to change the behaviour of the OpenSSL library. Use an array of strings for multiple options.  (See the valid options below)</td>
 <td>No</td>
 </tr>
 <tr>
@@ -140,18 +147,6 @@ Creates a context that is used to wrap a TCP connection. In case of errors, the 
 </table>
 
 Please, see [OpenSSL documentation](http://www.openssl.org/docs/) for more information.
-
-The field *verify* supports:
-* none
-* peer
-* client_once
-* fail_if_no_peer_cert
-
-The field *verifyext* supports:
-* lsec_continue
-* lsec_ignore_purpose
-* crl_check
-* crl_check_chain
 
 The field *options* supports:
 * all
