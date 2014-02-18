@@ -149,38 +149,54 @@ Creates a context that is used to wrap a TCP connection. In case of errors, the 
 Please, see [OpenSSL documentation](http://www.openssl.org/docs/) for more information.
 
 The field *options* supports:
-* all
-* cipher_server_preference
-* cookie_exchange
-* dont_insert_empty_fragments
-* ephemeral_rsa
-* microsoft_big_sslv3_buffer
-* microsoft_sess_id_bug
-* msie_sslv2_rsa_padding
-* netscape_ca_dn_bug
-* netscape_challenge_bug
-* netscape_demo_cipher_change_bug
-* netscape_reuse_cipher_change_bug
-* no_query_mtu
-* no_session_resumption_on_renegotiation
-* no_sslv2
-* no_sslv3
-* no_ticket
-* no_tlsv1
-* pkcs1_check_1
-* pkcs1_check_2
-* single_dh_use
-* single_ecdh_use
-* ssleay_080_client_dh_bug
-* sslref2_reuse_cert_type_bug
-* tls_block_padding_bug
-* tls_d5_bug
-* tls_rollback_bug
-* allow_unsafe_legacy_renegotiation
-* legacy_server_connect
-* cisco_anyconnect
-* cryptopro_tlsext_bug
-* no_compression
+<table>
+<tr>
+<td>
+<ul>
+<li>all</li>
+<li>allow_unsafe_legacy_renegotiation</li>
+<li>cipher_server_preference</li>
+<li>cisco_anyconnect</li>
+<li>cookie_exchange</li>
+<li>cryptopro_tlsext_bug</li>
+<li>dont_insert_empty_fragments</li>
+<li>ephemeral_rsa</li>
+<li>legacy_server_connect</li>
+<li>microsoft_big_sslv3_buffer</li>
+<li>microsoft_sess_id_bug</li>
+</ul>
+</td>
+<td>
+<ul>
+<li>msie_sslv2_rsa_padding</li>
+<li>netscape_ca_dn_bug</li>
+<li>netscape_challenge_bug</li>
+<li>netscape_demo_cipher_change_bug</li>
+<li>netscape_reuse_cipher_change_bug</li>
+<li>no_compression</li>
+<li>no_query_mtu</li>
+<li>no_session_resumption_on_renegotiation</li>
+<li>no_sslv2</li>
+<li>no_sslv3</li>
+<li>no_ticket</li>
+</ul>
+</td>
+<td>
+<ul>
+<li>no_tlsv1</li>
+<li>pkcs1_check_1</li>
+<li>pkcs1_check_2</li>
+<li>single_dh_use</li>
+<li>single_ecdh_use</li>
+<li>ssleay_080_client_dh_bug</li>
+<li>sslref2_reuse_cert_type_bug</li>
+<li>tls_block_padding_bug</li>
+<li>tls_d5_bug</li>
+<li>tls_rollback_bug</li>
+</ul>
+</td>
+</tr>
+</table>
 
 Note: you need to check if your version of OpenSSL provides these options.
 
