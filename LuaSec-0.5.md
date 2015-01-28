@@ -300,23 +300,35 @@ Informs the reason that triggers the timeout in the last call of <tt>conn:send</
 ***
 ### <a id="x509_load"></a>x509.load(str)
 
+Loads a X509 certificate from a string representation. See [cert:pem()](#cert_pem)
+
 ***
 ### <a id="cert_digest"></a>cert:digest()
 
 ***
 ### <a id="cert_extensions"></a>cert:extensions()
 
+Retrieves the extension fields from certificate.
+
 ***
 ### <a id="cert_issuer"></a>cert:issuer()
+
+Retrives the Issuer from certificate.
 
 ***
 ### <a id="cert_notbefore"></a>cert:notbefore()
 
+Returns the "not before" date.
+
 ***
 ### <a id="cert_notafter"></a>cert:notafter()
 
+Returns the "not after" date.
+
 ***
 ### <a id="cert_pem"></a>cert:pem()
+
+Exports the certificate as string in PEM format. See [x509.load()](#x509_load)
 
 ***
 ### <a id="cert_serial"></a>cert:serial()
@@ -327,8 +339,12 @@ Informs the reason that triggers the timeout in the last call of <tt>conn:send</
 ***
 ### <a id="cert_subject"></a>cert:subject()
 
+Retrives the Subject from certificate.
+
 ***
 ### <a id="cert_validat"></a>cert:validat(t)
+
+Checks if the certificate is valid in a given time.
 
 ***
 ### <a id="https_request"></a>https.request(url \[ , body])
