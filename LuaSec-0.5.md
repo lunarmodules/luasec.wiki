@@ -218,7 +218,7 @@ Closes the connection.
 
 Performs theTLS/SSL handshake to establesh the secure connection. In case of success, the function returns <tt>true</tt>, otherwise, <tt>false</tt> followed by an error message.
 
-If timeout is set, <tt>conn:dohandshake</tt> can return <tt>false</tt> followed by <tt>"wantread"</tt> or <tt>"wantwrite"</tt> to indicate that the handshake was not finished yet. <tt>"wantread"</tt> indicates that the operation was not finished because a timeout in the underline TCP connection prevents it of sending data. In the same way, <tt>"wantwrite"</tt> indicates a timeout while receiving information from TCP connection. In these cases, you can use <tt>socket.select</tt> to wait the connection to be ready for reading or writing and call <tt>conn:dohandshake</tt> again to finish the operation.
+If timeout is set, <tt>conn:dohandshake</tt> can return <tt>false</tt> followed by <tt>"wantread"</tt> or <tt>"wantwrite"</tt> to indicate that the handshake was not finished yet. You have to wait the connection to be readable or writable, respectively (you can use <tt>socket.select</tt>), then call <tt>conn:dohandshake</tt> again to finish the operation.
 
 For example:
 
