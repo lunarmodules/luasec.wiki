@@ -46,19 +46,19 @@ Client parameters
 
     local params = {
       mode = "client",
-      protocol = "tlsv1",
+      protocol = "sslv23",
       key = "/etc/certs/clientkey.pem",
       certificate = "/etc/certs/client.pem",
       cafile = "/etc/certs/CA.pem",
       verify = "peer",
-      options = "all",
+      options = {"all", "no_sslv3"}
     }
 
 Server parameters
 
     local params = {
       mode = "server",
-      protocol = "tlsv1",
+      protocol = "tlsv1_2",
       key = "/etc/certs/serverkey.pem",
       certificate = "/etc/certs/server.pem",
       cafile = "/etc/certs/CA.pem",
@@ -71,7 +71,7 @@ Server parameters
 * [luasec-0.4.1.tar.gz](https://github.com/brunoos/luasec/archive/luasec-0.4.1.tar.gz)
 
 ### API Reference
-* [LuaSec 0.5.1](/brunoos/luasec/wiki/LuaSec-0.5)
+* [LuaSec 0.5.1](/brunoos/luasec/wiki/LuaSec-0.5.1)
 * [LuaSec 0.4.1](/brunoos/luasec/wiki/LuaSec-0.4.1)
 
 ### License
