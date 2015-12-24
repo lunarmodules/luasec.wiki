@@ -53,8 +53,8 @@ Creates a context that is used to wrap a TCP connection. In case of errors, the 
 <li>"tlsv1": for TLS version 1</li>
 <li>"tlsv1_1": for TLS version 1.1</li>
 <li>"tlsv1_2": for TLS version 1.2</li>
-<li>"sslv3": for SSL version 3</li>
-<li>"sslv23": for SSL version 2 and 3</li>
+<li>"sslv3": for SSL version 3 (if available)</li>
+<li>"sslv23": the SSL library selects the protocol (use 'options' to disable the protocols you do not want to use)</li>
 </ul>
 </td>
 <td>Yes</td>
