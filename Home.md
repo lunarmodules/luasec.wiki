@@ -67,7 +67,7 @@ Server parameters
     }
 
 ### Download
-* [luasec-0.5.tar.gz](https://github.com/brunoos/luasec/archive/luasec-0.5.tar.gz)
+* [luasec-0.5.1.tar.gz](https://github.com/brunoos/luasec/archive/luasec-0.5.1.tar.gz)
 * [luasec-0.4.1.tar.gz](https://github.com/brunoos/luasec/archive/luasec-0.4.1.tar.gz)
 
 ### API Reference
