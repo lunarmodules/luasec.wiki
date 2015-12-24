@@ -63,8 +63,7 @@ Server parameters
       certificate = "/etc/certs/server.pem",
       cafile = "/etc/certs/CA.pem",
       verify = {"peer", "fail_if_no_peer_cert"},
-      options = {"all", "no_sslv2"},
-      ciphers = "ALL:!ADH:@STRENGTH",
+      options = "all"
     }
 
 ### Download
@@ -72,7 +71,7 @@ Server parameters
 * [luasec-0.4.1.tar.gz](https://github.com/brunoos/luasec/archive/luasec-0.4.1.tar.gz)
 
 ### API Reference
-* [LuaSec 0.5](/brunoos/luasec/wiki/LuaSec-0.5)
+* [LuaSec 0.5.1](/brunoos/luasec/wiki/LuaSec-0.5)
 * [LuaSec 0.4.1](/brunoos/luasec/wiki/LuaSec-0.4.1)
 
 ### License
