@@ -303,7 +303,11 @@ Informs the reason that triggers the timeout in the last call of <tt>conn:send</
 Loads a X509 certificate from a string representation. See [cert:pem()](#cert_pem)
 
 ***
-### <a id="cert_digest"></a>cert:digest()
+### <a id="cert_digest"></a>cert:digest([alg])
+
+Computes the certificate fingerprint.
+
+`alg` can be "sha1" (default), "sha256", or "sha512".
 
 ***
 ### <a id="cert_extensions"></a>cert:extensions()
@@ -333,8 +337,13 @@ Exports the certificate as string in PEM format. See [x509.load()](#x509_load)
 ***
 ### <a id="cert_serial"></a>cert:serial()
 
+Returns the certificate's Serial Number.
 ***
-### <a id="cert_setencode"></a>cert:setencode(e)
+### <a id="cert_setencode"></a>cert:setencode(encode)
+
+Set how strings like hostname or email are encoded in the certificate.
+
+Supported encodes: "ai5" for ASCII and "utf8" for UTF-8.
 
 ***
 ### <a id="cert_subject"></a>cert:subject()
