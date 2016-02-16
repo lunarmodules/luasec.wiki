@@ -307,7 +307,7 @@ Loads a X509 certificate from a string representation. See [cert:pem()](#cert_pe
 
 Computes the certificate fingerprint.
 
-`alg` can be "sha1" (default), "sha256", or "sha512".
+`alg` can be `"sha1"` (default), `"sha256"`, or `"sha512"`.
 
 ***
 ### <a id="cert_extensions"></a>cert:extensions()
@@ -317,7 +317,7 @@ Retrieves the extension fields from certificate.
 ***
 ### <a id="cert_issuer"></a>cert:issuer()
 
-Retrives the Issuer from certificate.
+Retrives the Issuer field from certificate.
 
 ***
 ### <a id="cert_notbefore"></a>cert:notbefore()
@@ -343,7 +343,7 @@ Returns the certificate's Serial Number.
 
 Set how strings like hostname or email are encoded in the certificate.
 
-Supported encodes: "ai5" for ASCII and "utf8" for UTF-8.
+Supported encodes: `"ai5"` for ASCII and `"utf8"` for UTF-8.
 
 ***
 ### <a id="cert_subject"></a>cert:subject()
@@ -356,7 +356,7 @@ Retrives the Subject from certificate.
 Checks if the certificate is valid in a given time.
 
 ***
-### <a id="https_request"></a>https.request(url \[ , body])
+### <a id="https_request"></a>https.request(url [ , body])
 
 This is a simple HTTPS client built on top of LuaSocket's HTTP module. This function creates a custom <tt>create</tt> function, that performs the secure connection with the server, and passes it to LuaSocket.
 
