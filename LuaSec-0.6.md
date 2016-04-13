@@ -54,11 +54,11 @@ Creates a context that is used to wrap a TCP connection. In case of errors, the 
 <td>String</td>
 <td>
 <ul>
+<li>"any": the SSL library selects the protocol (use 'options' to disable the protocols you do not want to use)</li>
 <li>"tlsv1": for TLS version 1</li>
 <li>"tlsv1_1": for TLS version 1.1</li>
 <li>"tlsv1_2": for TLS version 1.2</li>
 <li>"sslv3": for SSL version 3 (if available)</li>
-<li>"sslv23": the SSL library selects the protocol (use 'options' to disable the protocols you do not want to use)</li>
 </ul>
 </td>
 <td>Yes</td>
@@ -295,6 +295,17 @@ The amount of time to wait is specified as the <tt>value</tt> parameter, in seco
 * <tt>'t'</tt>: total timeout. Specifies the upper limit on the amount of time LuaSec can block a Lua script before returning from a call.
 
 The <tt>nil</tt> timeout value allows operations to block indefinitely. Negative timeout values have the same effect.
+
+***
+<a id="conn_sni" href="#"></a>
+### conn:sni(name)  
+### conn:sni(map \[, strict\])
+
+Client use the first form to inform the <tt>name</tt> (string) to connect to a server. This function must be called after <tt>ssl.wrap()</tt> and before <tt>conn:dohandshake()</tt>.
+
+The server uses the second form to register pairs of \<name,context\>, using parameter <tt>map</tt> (table). OpenSSL will match the name informed by the client to recover the context to use in the handshake. 
+
+When the name informed by the client was not registered by the server, if <tt>strict</tt> is <tt>true</tt>, the handshake fails. If <tt>strict</tt> is <tt>false</tt>,  the server uses the context passed in <tt>ssl.wrap()</tt> call and the handshake proceeds.
 
 ***
 ### <a id="conn_want"></a>conn:want()
