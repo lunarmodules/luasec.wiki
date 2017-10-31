@@ -1,3 +1,11 @@
+### LuaSec
+
+LuaSec depends on OpenSSL, and integrates with LuaSocket to make it easy to add secure connections to any Lua applications or scripts.
+
+This version is compatible with Lua 5.1, 5.2, 5.3, and LuaJIT.
+
+This version is **not** compatible with OpenSSL 1.1.0.
+
 ### Index
 * [ssl.newcontext](#ssl_newcontext)
 * [ssl.wrap](#ssl_wrap)
