@@ -66,7 +66,7 @@ Creates a context that is used to wrap a TCP connection. In case of errors, the 
 <td>String</td>
 <td>
 <ul>
-<li>"any": the SSL library selects the protocol (use 'options' to disable the protocols you do not want to use)</li>
+<li>"any": the SSL library selects the protocol (use `options` to disable the protocols you do not want to use)</li>
 <li>"tlsv1": for TLS version 1</li>
 <li>"tlsv1_1": for TLS version 1.1</li>
 <li>"tlsv1_2": for TLS version 1.2</li>
