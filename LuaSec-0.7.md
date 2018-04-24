@@ -120,7 +120,7 @@ Creates a context that is used to wrap a TCP connection. In case of errors, the 
 <tr>
 <td>options</td>
 <td>String / Table</td>
-<td>Options to change the behaviour of the OpenSSL library. Use an array of strings for multiple options.  See <tt>ssl.config.options</tt> for available options</td>
+<td>Options to change the behaviour of the OpenSSL library. Use an array of strings for multiple options.  See <tt>ssl.config.options</tt> for available options.</td>
 <td>No</td>
 </tr>
 <tr>
