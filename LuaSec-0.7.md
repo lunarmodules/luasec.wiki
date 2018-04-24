@@ -35,7 +35,7 @@ This version is compatible with OpenSSL 1.1.0.
 ***
 ### <a id="ssl_config"></a>ssl.config
 
-Is a table with information about 
+Is a table with another tables that export information about OpenSSL's options, algorithms, curves, protocols, and capabilities.
 
 ***
 ### <a id="ssl_newcontext"></a>ssl.newcontext(params)
@@ -120,7 +120,7 @@ Creates a context that is used to wrap a TCP connection. In case of errors, the 
 <tr>
 <td>options</td>
 <td>String / Table</td>
-<td>Options to change the behaviour of the OpenSSL library. Use an array of strings for multiple options.  (See the valid options below)</td>
+<td>Options to change the behaviour of the OpenSSL library. Use an array of strings for multiple options.  See <tt>ssl.config.options</tt> for available options</td>
 <td>No</td>
 </tr>
 <tr>
@@ -148,6 +148,12 @@ Creates a context that is used to wrap a TCP connection. In case of errors, the 
 <td>No</td>
 </tr>
 <tr>
+<td>curves_list</td>
+<td>String</td>
+<td>A list of curves separated by colon. When both <tt>curve</tt> and <tt>curves_list</tt> were set, if OpenSSL supports elliptic curve and curves list, the last is used. If OpenSSL supports elliptic curve and does not support curves list, the former is used.</td>
+<td>No</td>
+</tr>
+<tr>
 <td>verifyext</td>
 <td>String / Table</td>
 <td>Extra options for handshake.
@@ -163,58 +169,6 @@ Creates a context that is used to wrap a TCP connection. In case of errors, the 
 </table>
 
 Please, see [OpenSSL documentation](http://www.openssl.org/docs/) for more information.
-
-The field *options* supports:
-<table>
-<tr>
-<td>
-<ul>
-<li>all</li>
-<li>allow_unsafe_legacy_renegotiation</li>
-<li>cipher_server_preference</li>
-<li>cisco_anyconnect</li>
-<li>cookie_exchange</li>
-<li>cryptopro_tlsext_bug</li>
-<li>dont_insert_empty_fragments</li>
-<li>ephemeral_rsa</li>
-<li>legacy_server_connect</li>
-<li>microsoft_big_sslv3_buffer</li>
-<li>microsoft_sess_id_bug</li>
-</ul>
-</td>
-<td>
-<ul>
-<li>msie_sslv2_rsa_padding</li>
-<li>netscape_ca_dn_bug</li>
-<li>netscape_challenge_bug</li>
-<li>netscape_demo_cipher_change_bug</li>
-<li>netscape_reuse_cipher_change_bug</li>
-<li>no_compression</li>
-<li>no_query_mtu</li>
-<li>no_session_resumption_on_renegotiation</li>
-<li>no_sslv2</li>
-<li>no_sslv3</li>
-<li>no_ticket</li>
-</ul>
-</td>
-<td>
-<ul>
-<li>no_tlsv1</li>
-<li>pkcs1_check_1</li>
-<li>pkcs1_check_2</li>
-<li>single_dh_use</li>
-<li>single_ecdh_use</li>
-<li>ssleay_080_client_dh_bug</li>
-<li>sslref2_reuse_cert_type_bug</li>
-<li>tls_block_padding_bug</li>
-<li>tls_d5_bug</li>
-<li>tls_rollback_bug</li>
-</ul>
-</td>
-</tr>
-</table>
-
-Note: you need to check if your version of OpenSSL provides these options.
 
 ***
 ### <a id="ssl_wrap"></a>ssl.wrap(sock, params)
