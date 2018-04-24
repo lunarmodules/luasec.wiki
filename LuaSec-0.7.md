@@ -346,7 +346,7 @@ If <tt>url</tt> is a table, it should contain an union of LuaSocket's HTTP optio
 In the case <tt>url</tt> is a string, the module uses the following default configuration to establish the connection:
 
     default = {
-      protocol = "tlsv1",
+      protocol = "any",
       options = "all",
       verify = "none",
     }
@@ -362,7 +362,7 @@ For example:
     local one, code, headers, status = https.request {
       url = "https://www.site.com.br",
       sink = ltn12.sink.file(io.stdout),
-      protocol = "tlsv1",
+      protocol = "any",
       options = "all",
       verify = "none",
     }
