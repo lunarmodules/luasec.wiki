@@ -6,6 +6,8 @@ In this version:
 * Add support to OpenSSL 1.1.0
 * Add `ssl.config` to export some OpenSSL information
 
+***
+
 ### Index
 * [ssl.config](#ssl_config)
 * [ssl.newcontext](#ssl_newcontext)
