@@ -6,6 +6,7 @@ In this version:
 * Add support to OpenSSL 1.1.0
 * Add support to elliptic curves list
 * Add `ssl.config` that exports some OpenSSL information
+* Add integration with luaossl
 
 ***
 
