@@ -4,6 +4,7 @@ This version is compatible with Lua 5.1, 5.2, 5.3, and LuaJIT.
 
 In this version:
 * Add support to OpenSSL 1.1.0
+* Add support to curves list
 * Add `ssl.config` to export some OpenSSL information
 
 ***
