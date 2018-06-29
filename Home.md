@@ -46,7 +46,7 @@ Client parameters
 
     local params = {
       mode = "client",
-      protocol = "sslv23",
+      protocol = "any",
       key = "/etc/certs/clientkey.pem",
       certificate = "/etc/certs/client.pem",
       cafile = "/etc/certs/CA.pem",
