@@ -4,6 +4,8 @@ This version is compatible with Lua 5.1, 5.2, 5.3, and LuaJIT.
 
 In this version:
 * Add support to ALPN
+* Add support to TLS 1.3
+* Fix invalid reference to Lua state
 
 ***
 
@@ -74,7 +76,7 @@ Creates a context that is used to wrap a TCP connection. In case of errors, the 
 <li>"tlsv1": for TLS version 1</li>
 <li>"tlsv1_1": for TLS version 1.1</li>
 <li>"tlsv1_2": for TLS version 1.2</li>
-<li>"sslv3": for SSL version 3 (if available)</li>
+<li>"tlsv1_3": for TLS version 1.3 (if available)</li>
 </ul>
 </td>
 <td>Yes</td>
