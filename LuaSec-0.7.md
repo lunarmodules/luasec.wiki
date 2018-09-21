@@ -51,7 +51,7 @@ In this version:
 Is a table with another tables that export information about OpenSSL's options, algorithms, curves, protocols, and capabilities.
 
 ***
-### <a id="ssl_loadcertificate"></a>ssl.localcertificate(str)
+### <a id="ssl_loadcertificate"></a>ssl.loadcertificate(str)
 
 Loads a X509 certificate from a string representation. See [cert:pem()](#cert_pem)
 
