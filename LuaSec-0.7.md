@@ -15,6 +15,7 @@ In this version:
 * [ssl.loadcertificate](#ssl_loadcertificate)
 * [ssl.newcontext](#ssl_newcontext)
 * [ssl.wrap](#ssl_wrap)
+
 * [conn:close](#conn_close)
 * [conn:dohandshake](#conn_dohandshake)
 * [conn:getfinished](#conn_getfinished)
@@ -31,6 +32,7 @@ In this version:
 * [conn:settimeout](#conn_settimeout)
 * [conn:sni](#conn_sni)
 * [conn:want](#conn_want)
+
 * [cert:digest](#cert_digest)
 * [cert:extensions](#cert_extensions)
 * [cert:issued](#cert_issued)
@@ -43,6 +45,7 @@ In this version:
 * [cert:setencode](#cert_setencode)
 * [cert:subject](#cert_subject)
 * [cert:validat](#cert_validat)
+
 * [https.request](#https_request)
 
 ***
