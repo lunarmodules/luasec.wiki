@@ -356,6 +356,11 @@ Computes the certificate fingerprint.
 Retrieves the extension fields from certificate.
 
 ***
+### <a id="cert_issued"></a>cert:issued(subject)
+
+Verifies if certificate `cert` issued the certificate `subject`.
+
+***
 ### <a id="cert_issuer"></a>cert:issuer()
 
 Retrives the Issuer field from certificate.
@@ -374,6 +379,11 @@ Returns the "not after" date.
 ### <a id="cert_pem"></a>cert:pem()
 
 Exports the certificate as string in PEM format. See [x509.load()](#x509_load)
+
+***
+### <a id="cert_pubkey"></a>cert:pubkey()
+
+Returns the public key in PEM format.
 
 ***
 ### <a id="cert_serial"></a>cert:serial()
