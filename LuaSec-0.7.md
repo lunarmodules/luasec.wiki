@@ -12,6 +12,7 @@ In this version:
 
 ### Index
 * [ssl.config](#ssl_config)
+* [ssl.loadcertificate](#ssl_loadcertificate)
 * [ssl.newcontext](#ssl_newcontext)
 * [ssl.wrap](#ssl_wrap)
 * [conn:close](#conn_close)
@@ -23,7 +24,6 @@ In this version:
 * [conn:settimeout](#conn_settimeout)
 * [conn:sni](#conn_sni)
 * [conn:want](#conn_want)
-* [x509.load](#x509_load)
 * [cert:digest](#cert_digest)
 * [cert:extensions](#cert_extensions)
 * [cert:issued](#cert_issued)
@@ -42,6 +42,11 @@ In this version:
 ### <a id="ssl_config"></a>ssl.config
 
 Is a table with another tables that export information about OpenSSL's options, algorithms, curves, protocols, and capabilities.
+
+***
+### <a id="ssl_loadcertificate"></a>ssl.localcertificate(str)
+
+Loads a X509 certificate from a string representation. See [cert:pem()](#cert_pem)
 
 ***
 ### <a id="ssl_newcontext"></a>ssl.newcontext(params)
@@ -283,11 +288,6 @@ When the name informed by the client was not registered by the server, if <tt>st
 ### <a id="conn_want"></a>conn:want()
 
 Informs the reason that triggers the timeout in the last call of <tt>conn:send</tt>, <tt>conn:receive</tt>, or <tt>conn:dohandshake</tt>. The string <tt>"read"</tt> indicates the operation was not performed because the connection was not ready for reading. In the same way, <tt>"write"</tt> indicates the connection was not ready for writing. If the operations were successfully complited, the string <tt>"nothing"</tt> is returned.
-
-***
-### <a id="x509_load"></a>x509.load(str)
-
-Loads a X509 certificate from a string representation. See [cert:pem()](#cert_pem)
 
 ***
 ### <a id="cert_digest"></a>cert:digest([alg])
