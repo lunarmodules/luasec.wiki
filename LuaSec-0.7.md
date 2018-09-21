@@ -17,10 +17,17 @@ In this version:
 * [ssl.wrap](#ssl_wrap)
 * [conn:close](#conn_close)
 * [conn:dohandshake](#conn_dohandshake)
+* [conn:getfinished](#conn_getfinished)
+* [conn:getpeercertificate](#conn_getpeercertificate)
+* [conn:getpeerchain](#conn_getpeerchain)
+* [conn:getpeerverification](#conn_getpeerverification)
+* [conn:getpeerfinished](#conn_getpeerfinished)
 * [conn:getsniname](#conn_getsniname)
+* [conn:getstats](#conn_getstats)
 * [conn:info](#conn_info)
 * [conn:receive](#conn_receive)
 * [conn:send](#conn_send)
+* [conn:setstats](#conn_setstats)
 * [conn:settimeout](#conn_settimeout)
 * [conn:sni](#conn_sni)
 * [conn:want](#conn_want)
@@ -217,6 +224,34 @@ For example:
     end
 
 ***
+### <a id="conn_getfinished"></a>conn:getfinished()
+
+Get the latest "Finished" message sent out.
+
+***
+### <a id="conn_getpeercertificate"></a>conn:getpeercertificate()
+
+***
+### <a id="conn_getpeerchain"></a>conn:getpeerchain()
+
+
+***
+### <a id="conn_getpeerverification"></a>conn:getpeerverification()
+
+
+***
+### <a id="conn_getpeerfinished"></a>conn:getpeerfinished()
+
+***
+### <a id="conn_getsniname"></a>conn:getsniname()
+
+***
+### <a id="conn_getstats"></a>conn:getstats()
+
+Returns accounting information on the connection, useful for throttling of bandwidth.
+The method returns the number of bytes received, the number of bytes sent, and the age of the connection object in seconds.
+
+***
 ### <a id="conn_info"></a>conn:info([field])
 
 If <tt>field</tt> is omitted, this function returns a table with information about the connection.
@@ -261,6 +296,15 @@ If successful, the method returns the index of the last byte within <tt>[i, j]</
 Among the error messages, <tt>"closed"</tt> indicates that the connection was closed before the transmission was completed; <tt>"wantread"</tt> and <tt>"wantwrite"</tt> indicates that a timeout occured during the operation.
 
 In the case of <tt>"wantread"</tt> or <tt>"wantwrite"</tt> errors, you should wait the connection to be ready for reading or writing, respectively, and call <tt>conn:send</tt> again.
+
+***
+### <a id="conn_setstats"></a>conn:setstats(received, sent, age)
+
+Resets accounting information on the connection, useful for throttling of bandwidth.
+
+Received is a number with the new number of bytes received. Sent is a number with the new number of bytes sent. Age is the new age in seconds.
+
+The method returns 1 in case of success and nil otherwise.
 
 ***
 ### <a id="conn_settimeout"></a>conn:settimeout(value \[, mode])
