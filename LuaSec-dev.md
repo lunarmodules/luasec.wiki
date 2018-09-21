@@ -5,25 +5,33 @@ This version is compatible with Lua 5.1, 5.2, 5.3, and LuaJIT.
 In this version:
 * Add support to ALPN
 * Add support to TLS 1.3
+* Drop support to SSL 3.0
 * Fix invalid reference to Lua state
 
 ***
 
 ### Index
 * [ssl.config](#ssl_config)
+* [ssl.loadcertificate](#ssl_loadcertificate)
 * [ssl.newcontext](#ssl_newcontext)
 * [ssl.wrap](#ssl_wrap)
 * [conn:close](#conn_close)
 * [conn:dohandshake](#conn_dohandshake)
 * [conn:getalpn](#conn_getalpn)
+* [conn:getfinished](#conn_getfinished)
+* [conn:getpeercertificate](#conn_getpeercertificate)
+* [conn:getpeerchain](#conn_getpeerchain)
+* [conn:getpeerverification](#conn_getpeerverification)
+* [conn:getpeerfinished](#conn_getpeerfinished)
 * [conn:getsniname](#conn_getsniname)
+* [conn:getstats](#conn_getstats)
 * [conn:info](#conn_info)
 * [conn:receive](#conn_receive)
 * [conn:send](#conn_send)
+* [conn:setstats](#conn_setstats)
 * [conn:settimeout](#conn_settimeout)
 * [conn:sni](#conn_sni)
 * [conn:want](#conn_want)
-* [x509.load](#x509_load)
 * [cert:digest](#cert_digest)
 * [cert:extensions](#cert_extensions)
 * [cert:issued](#cert_issued)
@@ -42,6 +50,11 @@ In this version:
 ### <a id="ssl_config"></a>ssl.config
 
 Is a table with another tables that export information about OpenSSL's options, algorithms, curves, protocols, and capabilities.
+
+***
+### <a id="ssl_loadcertificate"></a>ssl.loadcertificate(str)
+
+Loads a X509 certificate from a string representation. See [cert:pem()](#cert_pem)
 
 ***
 ### <a id="ssl_newcontext"></a>ssl.newcontext(params)
@@ -224,6 +237,49 @@ For example:
     end
 
 ***
+### <a id="conn_getalpn"></a>conn:getalpn()
+
+
+
+***
+### <a id="conn_getfinished"></a>conn:getfinished()
+
+Returns the latest "Finished" message sent out.
+
+***
+### <a id="conn_getpeercertificate"></a>conn:getpeercertificate([n])
+
+Returns the nth certificate of the peer's chain certificate that we are connected with.
+
+Default value to `n` is 1.
+
+***
+### <a id="conn_getpeerchain"></a>conn:getpeerchain()
+
+Returns the chain certificate from the peer that we are connected with.
+
+***
+### <a id="conn_getpeerverification"></a>conn:getpeerverification()
+
+Returns the verification state of the peer's chain certificate.
+
+***
+### <a id="conn_getpeerfinished"></a>conn:getpeerfinished()
+
+Returns the latest "Finished" message received.
+
+***
+### <a id="conn_getsniname"></a>conn:getsniname()
+
+Returns the severname value specified in the handshake.
+
+***
+### <a id="conn_getstats"></a>conn:getstats()
+
+Returns accounting information on the connection, useful for throttling of bandwidth.
+The method returns the number of bytes received, the number of bytes sent, and the age of the connection object in seconds.
+
+***
 ### <a id="conn_info"></a>conn:info([field])
 
 If <tt>field</tt> is omitted, this function returns a table with information about the connection.
@@ -270,6 +326,15 @@ Among the error messages, <tt>"closed"</tt> indicates that the connection was cl
 In the case of <tt>"wantread"</tt> or <tt>"wantwrite"</tt> errors, you should wait the connection to be ready for reading or writing, respectively, and call <tt>conn:send</tt> again.
 
 ***
+### <a id="conn_setstats"></a>conn:setstats(received, sent, age)
+
+Resets accounting information on the connection, useful for throttling of bandwidth.
+
+Received is a number with the new number of bytes received. Sent is a number with the new number of bytes sent. Age is the new age in seconds.
+
+The method returns 1 in case of success and nil otherwise.
+
+***
 ### <a id="conn_settimeout"></a>conn:settimeout(value \[, mode])
 
 Changes the timeout values for the connection. By default, the operations <tt>conn:send</tt>, <tt>conn:receive</tt>, and <tt>conn:dohandshake</tt> will block indefinitely, until the operation completes. When a timeout is set and the specified amount of time has elapsed, the affected methods give up and fail with an error code.
@@ -297,11 +362,6 @@ When the name informed by the client was not registered by the server, if <tt>st
 Informs the reason that triggers the timeout in the last call of <tt>conn:send</tt>, <tt>conn:receive</tt>, or <tt>conn:dohandshake</tt>. The string <tt>"read"</tt> indicates the operation was not performed because the connection was not ready for reading. In the same way, <tt>"write"</tt> indicates the connection was not ready for writing. If the operations were successfully complited, the string <tt>"nothing"</tt> is returned.
 
 ***
-### <a id="x509_load"></a>x509.load(str)
-
-Loads a X509 certificate from a string representation. See [cert:pem()](#cert_pem)
-
-***
 ### <a id="cert_digest"></a>cert:digest([alg])
 
 Computes the certificate fingerprint.
@@ -312,6 +372,11 @@ Computes the certificate fingerprint.
 ### <a id="cert_extensions"></a>cert:extensions()
 
 Retrieves the extension fields from certificate.
+
+***
+### <a id="cert_issued"></a>cert:issued(subject)
+
+Verifies if certificate `cert` issued the certificate `subject`.
 
 ***
 ### <a id="cert_issuer"></a>cert:issuer()
@@ -332,6 +397,11 @@ Returns the "not after" date.
 ### <a id="cert_pem"></a>cert:pem()
 
 Exports the certificate as string in PEM format. See [x509.load()](#x509_load)
+
+***
+### <a id="cert_pubkey"></a>cert:pubkey()
+
+Returns the public key in PEM format.
 
 ***
 ### <a id="cert_serial"></a>cert:serial()
