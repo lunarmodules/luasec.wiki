@@ -226,24 +226,34 @@ For example:
 ***
 ### <a id="conn_getfinished"></a>conn:getfinished()
 
-Get the latest "Finished" message sent out.
+Returns the latest "Finished" message sent out.
 
 ***
-### <a id="conn_getpeercertificate"></a>conn:getpeercertificate()
+### <a id="conn_getpeercertificate"></a>conn:getpeercertificate([n])
+
+Returns the nth certificate of the peer's chain certificate that we are connected with.
+
+Default value to `n` is 1.
 
 ***
 ### <a id="conn_getpeerchain"></a>conn:getpeerchain()
 
+Returns the chain certificate from the peer that we are connected with.
 
 ***
 ### <a id="conn_getpeerverification"></a>conn:getpeerverification()
 
+Returns the verification state of the peer's chain certificate.
 
 ***
 ### <a id="conn_getpeerfinished"></a>conn:getpeerfinished()
 
+Returns the latest "Finished" message received.
+
 ***
 ### <a id="conn_getsniname"></a>conn:getsniname()
+
+Returns the severname value specified in the handshake.
 
 ***
 ### <a id="conn_getstats"></a>conn:getstats()
