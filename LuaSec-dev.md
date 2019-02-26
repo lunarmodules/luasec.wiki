@@ -112,6 +112,12 @@ Creates a context that is used to wrap a TCP connection. In case of errors, the 
 <td>No</td>
 </tr>
 <tr>
+<td>certificates</td>
+<td>Array</td>
+<td>Allow server to use more than one certificate. Each element of array is a table with fields <code>certificate</code> (path to the certificate file), <code>key</code> (path to the key file), and <code>password</code> (string or function). If you set <code>certificates</code> field, LuaSec will ignore the fields <code>certificate</code>, <code>key</code>, and <code>password</code> from "main" configuration table.</td>
+<td>No</td>
+</tr>
+<tr>
 <td>cafile</td>
 <td>String</td>
 <td>Path to the file that contains a set of trusting certificates (in PEM format).</td>
