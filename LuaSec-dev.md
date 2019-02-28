@@ -7,7 +7,7 @@ In this version:
 * Add support to TLS 1.3
 * Drop support to SSL 3.0
 * Fix invalid reference to Lua state
-* Support to multiple certificates
+* Add support to multiple certificates
 
 ***
 
