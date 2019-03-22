@@ -152,6 +152,12 @@ Creates a context that is used to wrap a TCP connection. In case of errors, the 
 <tr>
 <td>ciphers</td>
 <td>String</td>
+<td>The ciphersuites to be used in TLS 1.3 the connection (if available).</td>
+<td>No</td>
+</tr>
+<tr>
+<td>ciphersuites</td>
+<td>String</td>
 <td>The list of ciphers to be used in the connection.</td>
 <td>No</td>
 </tr>
