@@ -5,9 +5,10 @@ This version is compatible with Lua 5.1, 5.2, 5.3, and LuaJIT.
 In this version:
 * Add support to ALPN
 * Add support to TLS 1.3
+* Add support to multiple certificates
 * Drop support to SSL 3.0
 * Fix invalid reference to Lua state
-* Add support to multiple certificates
+* Fix memory leak when get certficate extensions
 
 ***
 
