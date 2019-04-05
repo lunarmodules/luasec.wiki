@@ -6,7 +6,7 @@ In this version:
 * Add support to ALPN
 * Add support to TLS 1.3
 * Add support to multiple certificates
-* Add timeout to https module
+* Add timeout to https module (https.TIMEOUT)
 * Drop support to SSL 3.0
 * Drop TLS 1.0 from https module
 * Fix invalid reference to Lua state
