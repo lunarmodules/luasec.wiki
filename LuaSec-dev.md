@@ -255,7 +255,7 @@ For example:
 ***
 ### <a id="conn_getalpn"></a>conn:getalpn()
 
-
+Returns the selected protocol.
 
 ***
 ### <a id="conn_getfinished"></a>conn:getfinished()
