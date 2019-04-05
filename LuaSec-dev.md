@@ -6,6 +6,7 @@ In this version:
 * Add support to ALPN
 * Add support to TLS 1.3
 * Add support to multiple certificates
+* Add timeout to https module
 * Drop support to SSL 3.0
 * Fix invalid reference to Lua state
 * Fix memory leak when get certficate extensions
