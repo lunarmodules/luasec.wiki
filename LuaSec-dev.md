@@ -445,7 +445,7 @@ Checks if the certificate is valid in a given time.
 
 This is a simple HTTPS client built on top of LuaSocket's HTTP module. This function creates a custom <tt>create</tt> function, that performs the secure connection with the server, and passes it to LuaSocket.
 
-If <tt>url</tt> is a table, it should contain an union of LuaSocket's HTTP options and LuaSec configuration. However, the current implementation does not support proxy nor URL redirection, so the fields <tt>redirect</tt> and proxy are not supported in <tt>url</tt>. Also, setting <tt>http.PROXY</tt> is not permitted.
+If <tt>url</tt> is a table, it should contain an union of LuaSocket's HTTP options and LuaSec configuration. However, the current implementation does not support proxy nor URL redirection, so the fields <tt>redirect</tt> and <tt>proxy</tt> are not supported in <tt>url</tt>. Also, setting <tt>http.PROXY</tt> is not permitted.
 
 In the case <tt>url</tt> is a string, the module uses the following default configuration to establish the connection:
 
