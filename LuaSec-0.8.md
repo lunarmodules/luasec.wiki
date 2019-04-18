@@ -11,6 +11,7 @@ In this version:
 * Drop support to TLS 1.0 from https module
 * Fix invalid reference to Lua state
 * Fix memory leak when get certficate extensions
+* Require at least OpenSSL 1.0.2
 
 ***
 
