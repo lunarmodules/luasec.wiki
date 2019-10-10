@@ -66,16 +66,6 @@ Server parameters
       options = "all"
     }
 
-### Download
-* [luasec-0.6.tar.gz](https://github.com/brunoos/luasec/archive/luasec-0.6.tar.gz)
-* [luasec-0.5.1.tar.gz](https://github.com/brunoos/luasec/archive/luasec-0.5.1.tar.gz)
-* [luasec-0.4.1.tar.gz](https://github.com/brunoos/luasec/archive/luasec-0.4.1.tar.gz)
-
-### API Reference
-* LuaSec 0.6
-* [LuaSec 0.5](/brunoos/luasec/wiki/LuaSec-0.5)
-* [LuaSec 0.4](/brunoos/luasec/wiki/LuaSec-0.4)
-
 ### License
 LuaSec is available under the same [terms and conditions](http://www.lua.org/copyright.html) as the Lua language — the MIT license.
 
