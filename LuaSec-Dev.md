@@ -7,6 +7,7 @@ This version is compatible with Lua 5.1, 5.2, 5.3, and LuaJIT.
 Version ???:
 
 * Add DNS-based Authentication of Named Entities (DANE) support
+* Add __close() metamethod
 
 ***
 
@@ -28,8 +29,10 @@ Version ???:
 * [conn:info](#conn_info)
 * [conn:receive](#conn_receive)
 * [conn:send](#conn_send)
+* [conn:setdane](#conn_setdane)
 * [conn:setstats](#conn_setstats)
 * [conn:settimeout](#conn_settimeout)
+* [conn:settlsa](#conn_settlsa)
 * [conn:sni](#conn_sni)
 * [conn:want](#conn_want)
 * [cert:digest](#cert_digest)
@@ -319,7 +322,7 @@ If <tt>field</tt> is omitted, this function returns a table with information abo
 If <tt>field</tt> is present, this function returns its value only.
 
 ***
-### <a id="conn_receive"></a>conn:receive(\[[pattern][, prefix]])
+### conn:receive(\[[pattern][, prefix]])
 
 Reads data from the connection conn, according to the specified read pattern:
 * <tt>'*a'</tt>: reads from the connection until it is closed. No end-of-line translation is performed;
