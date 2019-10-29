@@ -12,7 +12,7 @@ Version ???:
 ***
 
 ### Index
-* [ssl.config](#ssl_config)
+* [ssl.config](#user-content-ssl_config)
 * [ssl.loadcertificate](#ssl_loadcertificate)
 * [ssl.newcontext](#ssl_newcontext)
 * [ssl.wrap](#ssl_wrap)
@@ -50,7 +50,7 @@ Version ???:
 * [https.request](#https_request)
 
 ***
-### <a name="ssl_config"></a>ssl.config
+### <a id="ssl_config"></a>ssl.config
 
 Is a table with another tables that export information about OpenSSL's options, algorithms, curves, protocols, and capabilities.
 
