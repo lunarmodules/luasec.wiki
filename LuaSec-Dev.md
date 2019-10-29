@@ -208,6 +208,16 @@ Creates a context that is used to wrap a TCP connection. In case of errors, the 
 </td>
 <td>No</td>
 </tr>
+<tr>
+<td>dane</td>
+<td>
+Boolean
+</td>
+<td>
+Enable configuration to use DNS-based Authentication of Named Entities (DANE)
+</td>
+<td>No</td>
+</tr>
 </table>
 
 Please, see [OpenSSL documentation](http://www.openssl.org/docs/) for more information.
