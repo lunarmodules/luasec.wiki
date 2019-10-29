@@ -7,9 +7,7 @@ Version ???:
 * Add DNS-based Authentication of Named Entities (DANE) support
 * Add __close() metamethod
 
-
-
-**Important:**
+Notice:
  * LuaSec 0.8 and later require at least OpenSSL 1.0.2.
  * For old versions of OpenSSL, use LuaSec 0.7.
 
