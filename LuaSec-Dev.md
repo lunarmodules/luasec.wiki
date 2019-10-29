@@ -1,13 +1,15 @@
 LuaSec depends on OpenSSL, and integrates with LuaSocket to make it easy to add secure connections to any Lua applications or scripts.
 
-**Important:** LuaSec 0.8 and later require at least OpenSSL 1.0.2. For old versions of OpenSSL, use LuaSec 0.7.
-
 This version is compatible with Lua 5.1, 5.2, 5.3, and LuaJIT.
 
 Version ???:
 
 * Add DNS-based Authentication of Named Entities (DANE) support
 * Add __close() metamethod
+
+**Important:**
+ * LuaSec 0.8 and later require at least OpenSSL 1.0.2.
+ * For old versions of OpenSSL, use LuaSec 0.7.
 
 ***
 
