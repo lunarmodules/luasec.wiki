@@ -50,7 +50,7 @@ Version ???:
 * [https.request](#https_request)
 
 ***
-### <a id="ssl_config"></a>ssl.config
+### <a name="ssl_config"></a>ssl.config
 
 Is a table with another tables that export information about OpenSSL's options, algorithms, curves, protocols, and capabilities.
 
