@@ -6,6 +6,7 @@ This version is compatible with Lua 5.1, 5.2, 5.3, and LuaJIT.
 
 Version ???:
 
+* Add DNS-based Authentication of Named Entities (DANE) support
 
 ***
 
