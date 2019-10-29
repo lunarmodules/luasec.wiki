@@ -59,7 +59,7 @@ Is a table with another tables that export information about OpenSSL's options, 
 ***
 ### <a id="ssl_loadcertificate"></a>ssl.loadcertificate(str)
 
-Loads a X509 certificate from a string representation. See [cert:pem()](#cert_pem)
+Loads a X509 certificate from a string representation. See [cert:pem()](#user-content-cert_pem)
 
 ***
 ### <a id="ssl_newcontext"></a>ssl.newcontext(params)
