@@ -27,12 +27,12 @@ Version 0.8:
 ***
 
 ### Index
-* [ssl.config](#user-content-ssl_config)
-* [ssl.loadcertificate](#user-content-ssl_loadcertificate)
-* [ssl.newcontext](#user-content-ssl_newcontext)
-* [ssl.wrap](#user-content-ssl_wrap)
-* [conn:close](#user-content-conn_close)
-* [conn:dohandshake](#user-content-conn_dohandshake)
+* [ssl.config](#ssl_config)
+* [ssl.loadcertificate](#ssl_loadcertificate)
+* [ssl.newcontext](#ssl_newcontext)
+* [ssl.wrap](#ssl_wrap)
+* [conn:close](#conn_close)
+* [conn:dohandshake](#conn_dohandshake)
 * [conn:getalpn](#conn_getalpn)
 * [conn:getfinished](#conn_getfinished)
 * [conn:getpeercertificate](#conn_getpeercertificate)
