@@ -353,6 +353,11 @@ Among the error messages, <tt>"closed"</tt> indicates that the connection was cl
 In the case of <tt>"wantread"</tt> or <tt>"wantwrite"</tt> errors, you should wait the connection to be ready for reading or writing, respectively, and call <tt>conn:send</tt> again.
 
 ***
+### <a id="conn_setdane"></a>conn:setdane(basedomain)
+
+This function enables the use of DNS-based Authentication of Named Entities (DANE) in the connection. It must be called before the handshake. `basedomain` will be the primary reference for certificate name checks.
+
+***
 ### <a id="conn_setstats"></a>conn:setstats(received, sent, age)
 
 Resets accounting information on the connection, useful for throttling of bandwidth.
