@@ -357,6 +357,8 @@ In the case of <tt>"wantread"</tt> or <tt>"wantwrite"</tt> errors, you should wa
 
 This function enables the use of DNS-based Authentication of Named Entities (DANE) in the connection. It must be called before the handshake. `basedomain` will be the primary reference for certificate name checks.
 
+Note that `dane` field must be `true` in context's configuration to use DANE.
+
 ***
 ### <a id="conn_setstats"></a>conn:setstats(received, sent, age)
 
@@ -376,6 +378,11 @@ The amount of time to wait is specified as the <tt>value</tt> parameter, in seco
 * <tt>'t'</tt>: total timeout. Specifies the upper limit on the amount of time LuaSec can block a Lua script before returning from a call.
 
 The <tt>nil</tt> timeout value allows operations to block indefinitely. Negative timeout values have the same effect.
+
+***
+### <a id="conn_settlsa"></a>conn:settlsa(usage, selector, mtype, data)
+
+This function can be called one or more times to load the TLSA records. It must be called before the handshake.
 
 ***
 <a id="conn_sni" href="#"></a>
