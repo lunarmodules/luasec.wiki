@@ -357,7 +357,7 @@ In the case of <tt>"wantread"</tt> or <tt>"wantwrite"</tt> errors, you should wa
 
 This function enables the use of DNS-based Authentication of Named Entities (DANE) in the connection. It must be called before the handshake. `basedomain` will be the primary reference for certificate name checks.
 
-Note that `dane` field must be `true` in context's configuration to use DANE.
+Note that `dane` field must be `true` when creating a new context in order to use DANE.
 
 ***
 ### <a id="conn_setstats"></a>conn:setstats(received, sent, age)
