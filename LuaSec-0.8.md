@@ -22,8 +22,6 @@ Version 0.8:
 * Fix invalid reference to Lua state
 * Fix memory leak when get certficate extensions
 
-
-
 ***
 
 ### Index
@@ -424,7 +422,7 @@ Returns the "not after" date.
 ***
 ### <a id="cert_pem"></a>cert:pem()
 
-Exports the certificate as string in PEM format. See [x509.load()](#x509_load)
+Exports the certificate as string in PEM format. See [xssl.loadcertificate()](#ssl_loadcertificate)
 
 ***
 ### <a id="cert_pubkey"></a>cert:pubkey()
