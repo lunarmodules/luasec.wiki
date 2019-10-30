@@ -1,6 +1,8 @@
 LuaSec depends on OpenSSL, and integrates with LuaSocket to make it easy to add secure connections to any Lua applications or scripts.
 
-**Important:** LuaSec 0.8 requires at least OpenSSL 1.0.2. For old versions of OpenSSL, use LuaSec 0.7.
+Important:
+* LuaSec 0.8 requires at least OpenSSL 1.0.2.
+* For old versions of OpenSSL, use LuaSec 0.7.
 
 This version is compatible with Lua 5.1, 5.2, 5.3, and LuaJIT.
 
@@ -25,12 +27,12 @@ Version 0.8:
 ***
 
 ### Index
-* [ssl.config](#ssl_config)
-* [ssl.loadcertificate](#ssl_loadcertificate)
-* [ssl.newcontext](#ssl_newcontext)
-* [ssl.wrap](#ssl_wrap)
-* [conn:close](#conn_close)
-* [conn:dohandshake](#conn_dohandshake)
+* [ssl.config](#user-content-ssl_config)
+* [ssl.loadcertificate](#user-content-ssl_loadcertificate)
+* [ssl.newcontext](#user-content-ssl_newcontext)
+* [ssl.wrap](#user-content-ssl_wrap)
+* [conn:close](#user-content-conn_close)
+* [conn:dohandshake](#user-content-conn_dohandshake)
 * [conn:getalpn](#conn_getalpn)
 * [conn:getfinished](#conn_getfinished)
 * [conn:getpeercertificate](#conn_getpeercertificate)
