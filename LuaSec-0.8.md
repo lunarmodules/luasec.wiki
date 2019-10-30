@@ -422,7 +422,7 @@ Returns the "not after" date.
 ***
 ### <a id="cert_pem"></a>cert:pem()
 
-Exports the certificate as string in PEM format. See [xssl.loadcertificate()](#ssl_loadcertificate)
+Exports the certificate as string in PEM format. See [ssl.loadcertificate()](#ssl_loadcertificate)
 
 ***
 ### <a id="cert_pubkey"></a>cert:pubkey()
