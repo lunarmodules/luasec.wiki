@@ -4,6 +4,8 @@ Important:
 * LuaSec 0.8 requires at least OpenSSL 1.0.2.
 * For old versions of OpenSSL, use LuaSec 0.7.
 
+***
+
 This version is compatible with Lua 5.1, 5.2, 5.3, and LuaJIT.
 
 Version 0.8.2:
