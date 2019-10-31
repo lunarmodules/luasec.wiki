@@ -6,6 +6,9 @@ Version ???:
 
 * Add DNS-based Authentication of Named Entities (DANE) support
 * Add __close() metamethod
+* Fix deprecation warnings with OpenSSL 1.1
+* Fix special case listing of TLS 1.3 EC curves
+* Replace LD with CCLD variable in Makefile
 
 Notice:
  * LuaSec 0.8 and later require at least OpenSSL 1.0.2.
