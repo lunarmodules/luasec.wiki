@@ -2,7 +2,7 @@ LuaSec depends on OpenSSL, and integrates with LuaSocket to make it easy to add 
 
 This version is compatible with Lua 5.1, 5.2, 5.3, and LuaJIT.
 
-Version ???:
+Version 0.9:
 
 * Add DNS-based Authentication of Named Entities (DANE) support
 * Add `__close()` metamethod
