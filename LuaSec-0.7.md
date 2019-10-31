@@ -3,10 +3,10 @@ LuaSec depends on OpenSSL, and integrates with LuaSocket to make it easy to add 
 This version is compatible with Lua 5.1, 5.2, 5.3, and LuaJIT.
 
 Version 0.7.2:
-* Fix unexported 'ssl.config' table (backported)
+* Fix unexported `ssl.config` table (backported)
 
 Version 0.7.1:
-* Fix general_name leak in cert:extensions() (backported)
+* Fix `general_name` leak in `cert:extensions()` (backported)
 
 Version 0.7:
 * Add support to OpenSSL 1.1.0
