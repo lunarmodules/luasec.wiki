@@ -5,12 +5,12 @@ This version is compatible with Lua 5.1, 5.2, 5.3, and LuaJIT.
 Version ???:
 
 * Add DNS-based Authentication of Named Entities (DANE) support
-* Add __close() metamethod
+* Add `__close()` metamethod
 * Fix deprecation warnings with OpenSSL 1.1
 * Fix special case listing of TLS 1.3 EC curves
-* Fix general_name leak in cert:extensions()
-* Fix unexported 'ssl.config' table
-* Replace $(LD) with $(CCLD) variable
+* Fix unexported `ssl.config` table
+* Fix `general_name` leak in `cert:extensions()`
+* Replace `$(LD)` with `$(CCLD)` variable to use $(CC) to link the library
 
 Notice:
  * LuaSec 0.8 and later require at least OpenSSL 1.0.2.
