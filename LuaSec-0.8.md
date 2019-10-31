@@ -2,17 +2,13 @@ LuaSec depends on OpenSSL, and integrates with LuaSocket to make it easy to add 
 
 This version is compatible with Lua 5.1, 5.2, 5.3, and LuaJIT.
 
-Important:
-* LuaSec 0.8 requires at least OpenSSL 1.0.2.
-* For old versions of OpenSSL, use LuaSec 0.7.
-
 ***
 
 Version 0.8.2:
-* Fix unexported 'ssl.config' table
+* Fix unexported 'ssl.config' table (backported)
 
 Version 0.8.1:
-* Fix general_name leak in cert:extensions()
+* Fix general_name leak in cert:extensions() (backported)
 
 Version 0.8:
 * Add support to ALPN
@@ -23,6 +19,12 @@ Version 0.8:
 * Drop support to TLS 1.0 from https module
 * Fix invalid reference to Lua state
 * Fix memory leak when get certficate extensions
+
+***
+
+Notice:
+* LuaSec 0.8 requires at least OpenSSL 1.0.2.
+* For old versions of OpenSSL, use LuaSec 0.7.
 
 ***
 
