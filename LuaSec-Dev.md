@@ -9,6 +9,7 @@ Version ???:
 * Fix deprecation warnings with OpenSSL 1.1
 * Fix special case listing of TLS 1.3 EC curves
 * Fix general_name leak in cert:extensions()
+* Fix unexported 'ssl.config' table
 * Replace $(LD) with $(CCLD) variable
 
 Notice:
