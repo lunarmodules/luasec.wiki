@@ -5,10 +5,10 @@ This version is compatible with Lua 5.1, 5.2, 5.3, and LuaJIT.
 ***
 
 Version 0.8.2:
-* Fix unexported 'ssl.config' table (backported)
+* Fix unexported `ssl.config` table (backported)
 
 Version 0.8.1:
-* Fix general_name leak in cert:extensions() (backported)
+* Fix `general_name` leak in `cert:extensions()` (backported)
 
 Version 0.8:
 * Add support to ALPN
