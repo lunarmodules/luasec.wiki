@@ -10,7 +10,7 @@ Version ???:
 * Fix special case listing of TLS 1.3 EC curves
 * Fix unexported `ssl.config` table
 * Fix `general_name` leak in `cert:extensions()`
-* Replace `$(LD)` with `$(CCLD)` variable to use $(CC) to link the library
+* Replace `$(LD)` with `$(CCLD)` variable
 
 Notice:
  * LuaSec 0.8 and later require at least OpenSSL 1.0.2.
