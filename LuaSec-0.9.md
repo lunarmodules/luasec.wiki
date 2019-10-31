@@ -12,6 +12,7 @@ Version 0.9:
 * Fix `general_name` leak in `cert:extensions()`
 * Replace `$(LD)` with `$(CCLD)` variable
 * Remove multiple definitions of `ssl_options` variable
+* Use tag in git format: v0.9
 
 Notice:
  * LuaSec 0.8 and later require at least OpenSSL 1.0.2.
