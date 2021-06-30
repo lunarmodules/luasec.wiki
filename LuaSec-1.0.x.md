@@ -393,7 +393,7 @@ This function can be called one or more times to load the TLSA records. It must 
 ### conn:sni(name)  
 ### conn:sni(map \[, strict\])
 
-Client use the first form to inform the <tt>name</tt> (string) to connect to a server. This function must be called after <tt>ssl.wrap()</tt> and before <tt>conn:dohandshake()</tt>.
+Client uses the first form to inform the <tt>name</tt> (string) to connect to a server. This function must be called after <tt>ssl.wrap()</tt> and before <tt>conn:dohandshake()</tt>.
 
 The server uses the second form to register pairs of \<name,context\>, using parameter <tt>map</tt> (table). OpenSSL will match the name informed by the client to recover the context to use in the handshake. 
 
