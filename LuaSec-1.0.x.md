@@ -6,7 +6,7 @@ This version is compatible with Lua 5.1, 5.2, 5.3, 5.4, and LuaJIT.
 
 * Fix handle SSL_send SYSCALL error without errno
 * Fix off by one in cert:validat(notafter)
-* Fix meth_get_{sinagure => signature}_name function name
+* Fix `meth_get_sinagure` => `meth_get_signature_name` function name
 * Fix update the Lua state reference on the selected SSL context after SNI
 * Fix ignore SSL_OP_BIT(n) macro and update option.c
 
