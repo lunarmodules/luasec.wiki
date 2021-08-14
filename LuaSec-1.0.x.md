@@ -2,11 +2,19 @@ LuaSec depends on OpenSSL, and integrates with LuaSocket to make it easy to add 
 
 This version is compatible with Lua 5.1, 5.2, 5.3, 5.4, and LuaJIT.
 
-Version 1.0.1:
+#### Version 1.0.2:
+
+* Fix handle SSL_send SYSCALL error without errno
+* Fix off by one in cert:validat(notafter)
+* Fix meth_get_{sinagure => signature}_name function name
+* Fix update the Lua state reference on the selected SSL context after SNI
+* Fix ignore SSL_OP_BIT(n) macro and update option.c
+
+#### Version 1.0.1:
 
 * Fix: `luaL_Buffer` can use the stack and break `buffer_meth_receive()`
 
-Version 1.0:
+#### Version 1.0:
 
 * Add cert:getsignaturename()
 
