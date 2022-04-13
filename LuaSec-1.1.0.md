@@ -65,6 +65,7 @@ Creates a context that is used to wrap a TCP connection. In case of errors, the 
 
 <tt>params</tt> is a table that contains parameters to create the context. These parameters can be:
 
+
 <table>
 
 <tr>
@@ -98,6 +99,9 @@ Creates a context that is used to wrap a TCP connection. In case of errors, the 
 </ul>
 </td>
 <td>Yes</td>
+</tr>
+
+<tr>
 <td>key</td>
 <td>String</td>
 <td>Path to the file that contains the key (in PEM format).</td>
@@ -105,29 +109,9 @@ Creates a context that is used to wrap a TCP connection. In case of errors, the 
 </tr>
 
 <tr>
-<td>alpn</td>
-<td>
-<ul>
-<li>for client: String / Array of strings</li>
-<li>for server: Function / Array of strings</li>
-</ul>
-</td>
-<td>For client, set the protocol or an array of protocols (in descending order of preference). The server can also set an array of protocols (in descending order of preference) or a callback that must return a protocol name or an array.
-</td>
-<td>No</td>
-</tr>
-
-<tr>
-<td>cafile</td>
-<td>String</td>
-<td>Path to the file that contains a set of trusting certificates (in PEM format).</td>
-<td>No</td>
-</tr>
-
-<tr>
-<td>capath</td>
-<td>String</td>
-<td>Path to the directory that constains a set of files with trusting certificates.</td>
+<td>password</td>
+<td>String / Function</td>
+<td>Password of the encrypted key, or a callback function that returns it. If the callback does not return a string, a null password is used.</td>
 <td>No</td>
 </tr>
 
@@ -146,69 +130,16 @@ Creates a context that is used to wrap a TCP connection. In case of errors, the 
 </tr>
 
 <tr>
-<td>ciphers</td>
+<td>cafile</td>
 <td>String</td>
-<td>The ciphersuites to be used in TLS 1.3 the connection (if available).</td>
+<td>Path to the file that contains a set of trusting certificates (in PEM format).</td>
 <td>No</td>
 </tr>
 
 <tr>
-<td>ciphersuites</td>
+<td>capath</td>
 <td>String</td>
-<td>The list of ciphers to be used in the connection.</td>
-<td>No</td>
-</tr>
-
-<tr>
-<td>curve</td>
-<td>String</td>
-<td>Select the elliptic curve.</td>
-<td>No</td>
-</tr>
-
-<tr>
-<td>curves_list</td>
-<td>String</td>
-<td>A list of curves separated by colon. When both <tt>curve</tt> and <tt>curves_list</tt> were set, if OpenSSL supports elliptic curve and curves list, the last is used. If OpenSSL supports elliptic curve and does not support curves list, the former is used.</td>
-<td>No</td>
-</tr>
-
-<tr>
-<td>dane</td>
-<td>
-Boolean / Table
-</td>
-<td>
-A <code>true</code> value enables DNS-based Authentication of Named Entities (DANE). A table with <code>"no_ee_namechecks"</code> also enables DANE and set the respective flag.
-</td>
-<td>No</td>
-</tr>
-
-<tr>
-<td>depth</td>
-<td>Number</td>
-<td>Maximum depth in the certificate chain verification.</td>
-<td>No</td>
-</tr>
-
-<tr>
-<td>dhparam</td>
-<td>Function</td>
-<td>This callback function must return the DH parameters, used in the handshake.</td>
-<td>No</td>
-</tr>
-
-<tr>
-<td>options</td>
-<td>String / Table</td>
-<td>Options to change the behaviour of the OpenSSL library. Use an array of strings for multiple options.  See <tt>ssl.config.options</tt> for available options.</td>
-<td>No</td>
-</tr>
-
-<tr>
-<td>password</td>
-<td>String / Function</td>
-<td>Password of the encrypted key, or a callback function that returns it. If the callback does not return a string, a null password is used.</td>
+<td>Path to the directory that constains a set of files with trusting certificates.</td>
 <td>No</td>
 </tr>
 
@@ -227,6 +158,55 @@ A <code>true</code> value enables DNS-based Authentication of Named Entities (DA
 </tr>
 
 <tr>
+<td>options</td>
+<td>String / Table</td>
+<td>Options to change the behaviour of the OpenSSL library. Use an array of strings for multiple options.  See <tt>ssl.config.options</tt> for available options.</td>
+<td>No</td>
+</tr>
+
+<tr>
+<td>ciphers</td>
+<td>String</td>
+<td>The ciphersuites to be used in TLS 1.3 the connection (if available).</td>
+<td>No</td>
+</tr>
+
+<tr>
+<td>ciphersuites</td>
+<td>String</td>
+<td>The list of ciphers to be used in the connection.</td>
+<td>No</td>
+</tr>
+
+<tr>
+<td>depth</td>
+<td>Number</td>
+<td>Maximum depth in the certificate chain verification.</td>
+<td>No</td>
+</tr>
+
+<tr>
+<td>dhparam</td>
+<td>Function</td>
+<td>This callback function must return the DH parameters, used in the handshake.</td>
+<td>No</td>
+</tr>
+
+<tr>
+<td>curve</td>
+<td>String</td>
+<td>Select the elliptic curve.</td>
+<td>No</td>
+</tr>
+
+<tr>
+<td>curves_list</td>
+<td>String</td>
+<td>A list of curves separated by colon. When both <tt>curve</tt> and <tt>curves_list</tt> were set, if OpenSSL supports elliptic curve and curves list, the last is used. If OpenSSL supports elliptic curve and does not support curves list, the former is used.</td>
+<td>No</td>
+</tr>
+
+<tr>
 <td>verifyext</td>
 <td>String / Table</td>
 <td>Extra options for handshake.
@@ -236,6 +216,30 @@ A <code>true</code> value enables DNS-based Authentication of Named Entities (DA
 <li>"crl_check": Verify the leaf certificate against the CRL list.</li>
 <li>"crl_check_chain": Verify all the certificate chain against the CRL list.</li>
 </ul>
+</td>
+<td>No</td>
+</tr>
+
+<tr>
+<td>alpn</td>
+<td>
+<ul>
+<li>for client: String / Array of strings</li>
+<li>for server: Function / Array of strings</li>
+</ul>
+</td>
+<td>For client, set the protocol or an array of protocols (in descending order of preference). The server can also set an array of protocols (in descending order of preference) or a callback that must return a protocol name or an array.
+</td>
+<td>No</td>
+</tr>
+
+<tr>
+<td>dane</td>
+<td>
+Boolean
+</td>
+<td>
+A <code>true</code> value enables DNS-based Authentication of Named Entities (DANE). A table with <code>"no_ee_namechecks"</code> also enables DANE and set the respective flag.
 </td>
 <td>No</td>
 </tr>
