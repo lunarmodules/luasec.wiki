@@ -66,12 +66,14 @@ Creates a context that is used to wrap a TCP connection. In case of errors, the 
 <tt>params</tt> is a table that contains parameters to create the context. These parameters can be:
 
 <table>
+
 <tr>
 <td>Key</td>
 <td>Value Type</td>
 <td>Value</td>
 <td>Mandatory</td>
 </tr>
+
 <tr>
 <td>mode</td>
 <td>String</td>
@@ -82,6 +84,7 @@ Creates a context that is used to wrap a TCP connection. In case of errors, the 
 </td>
 <td>Yes</td>
 </tr>
+
 <tr>
 <td>protocol</td>
 <td>String</td>
@@ -95,42 +98,120 @@ Creates a context that is used to wrap a TCP connection. In case of errors, the 
 </ul>
 </td>
 <td>Yes</td>
-</tr>
 <td>key</td>
 <td>String</td>
 <td>Path to the file that contains the key (in PEM format).</td>
 <td>No</td>
 </tr>
+
 <tr>
-<td>password</td>
-<td>String / Function</td>
-<td>Password of the encrypted key, or a callback function that returns it. If the callback does not return a string, a null password is used.</td>
+<td>alpn</td>
+<td>
+<ul>
+<li>for client: String / Array of strings</li>
+<li>for server: Function / Array of strings</li>
+</ul>
+</td>
+<td>For client, set the protocol or an array of protocols (in descending order of preference). The server can also set an array of protocols (in descending order of preference) or a callback that must return a protocol name or an array.
+</td>
 <td>No</td>
 </tr>
-<tr>
-<td>certificate</td>
-<td>String</td>
-<td>Path to the file that contains the chain certificates. These must be in PEM format and must be sorted starting from the subject's certificate (client or server), followed by intermediate CA certificates if applicable, and ending at the highest level CA.</td>
-<td>No</td>
-</tr>
-<tr>
-<td>certificates</td>
-<td>Array</td>
-<td>It allows to inform more than one certificate. Each element of array is a table with fields <code>certificate</code> (path to the certificate file), <code>key</code> (path to the key file), and <code>password</code> (string or function). If you set <code>certificates</code> field, LuaSec will ignore the fields <code>certificate</code>, <code>key</code>, and <code>password</code> from "main" configuration table.</td>
-<td>No</td>
-</tr>
+
 <tr>
 <td>cafile</td>
 <td>String</td>
 <td>Path to the file that contains a set of trusting certificates (in PEM format).</td>
 <td>No</td>
 </tr>
+
 <tr>
 <td>capath</td>
 <td>String</td>
 <td>Path to the directory that constains a set of files with trusting certificates.</td>
 <td>No</td>
 </tr>
+
+<tr>
+<td>certificate</td>
+<td>String</td>
+<td>Path to the file that contains the chain certificates. These must be in PEM format and must be sorted starting from the subject's certificate (client or server), followed by intermediate CA certificates if applicable, and ending at the highest level CA.</td>
+<td>No</td>
+</tr>
+
+<tr>
+<td>certificates</td>
+<td>Array</td>
+<td>It allows to inform more than one certificate. Each element of array is a table with fields <code>certificate</code> (path to the certificate file), <code>key</code> (path to the key file), and <code>password</code> (string or function). If you set <code>certificates</code> field, LuaSec will ignore the fields <code>certificate</code>, <code>key</code>, and <code>password</code> from "main" configuration table.</td>
+<td>No</td>
+</tr>
+
+<tr>
+<td>ciphers</td>
+<td>String</td>
+<td>The ciphersuites to be used in TLS 1.3 the connection (if available).</td>
+<td>No</td>
+</tr>
+
+<tr>
+<td>ciphersuites</td>
+<td>String</td>
+<td>The list of ciphers to be used in the connection.</td>
+<td>No</td>
+</tr>
+
+<tr>
+<td>curve</td>
+<td>String</td>
+<td>Select the elliptic curve.</td>
+<td>No</td>
+</tr>
+
+<tr>
+<td>curves_list</td>
+<td>String</td>
+<td>A list of curves separated by colon. When both <tt>curve</tt> and <tt>curves_list</tt> were set, if OpenSSL supports elliptic curve and curves list, the last is used. If OpenSSL supports elliptic curve and does not support curves list, the former is used.</td>
+<td>No</td>
+</tr>
+
+<tr>
+<td>dane</td>
+<td>
+Boolean / Table
+</td>
+<td>
+A <code>true</code> value enables DNS-based Authentication of Named Entities (DANE). A table with <code>"no_ee_namechecks"</code> also enables DANE and set the respective flag.
+</td>
+<td>No</td>
+</tr>
+
+<tr>
+<td>depth</td>
+<td>Number</td>
+<td>Maximum depth in the certificate chain verification.</td>
+<td>No</td>
+</tr>
+
+<tr>
+<td>dhparam</td>
+<td>Function</td>
+<td>This callback function must return the DH parameters, used in the handshake.</td>
+<td>No</td>
+</tr>
+
+<tr>
+<td>options</td>
+<td>String / Table</td>
+<td>Options to change the behaviour of the OpenSSL library. Use an array of strings for multiple options.  See <tt>ssl.config.options</tt> for available options.</td>
+<td>No</td>
+</tr>
+
+<tr>
+<td>password</td>
+<td>String / Function</td>
+<td>Password of the encrypted key, or a callback function that returns it. If the callback does not return a string, a null password is used.</td>
+<td>No</td>
+</tr>
+
 <tr>
 <td>verify</td>
 <td>String / Table</td>
@@ -144,48 +225,7 @@ Creates a context that is used to wrap a TCP connection. In case of errors, the 
 </td>
 <td>No</td>
 </tr>
-<tr>
-<td>options</td>
-<td>String / Table</td>
-<td>Options to change the behaviour of the OpenSSL library. Use an array of strings for multiple options.  See <tt>ssl.config.options</tt> for available options.</td>
-<td>No</td>
-</tr>
-<tr>
-<td>ciphers</td>
-<td>String</td>
-<td>The ciphersuites to be used in TLS 1.3 the connection (if available).</td>
-<td>No</td>
-</tr>
-<tr>
-<td>ciphersuites</td>
-<td>String</td>
-<td>The list of ciphers to be used in the connection.</td>
-<td>No</td>
-</tr>
-<tr>
-<td>depth</td>
-<td>Number</td>
-<td>Maximum depth in the certificate chain verification.</td>
-<td>No</td>
-</tr>
-<tr>
-<td>dhparam</td>
-<td>Function</td>
-<td>This callback function must return the DH parameters, used in the handshake.</td>
-<td>No</td>
-</tr>
-<tr>
-<td>curve</td>
-<td>String</td>
-<td>Select the elliptic curve.</td>
-<td>No</td>
-</tr>
-<tr>
-<td>curves_list</td>
-<td>String</td>
-<td>A list of curves separated by colon. When both <tt>curve</tt> and <tt>curves_list</tt> were set, if OpenSSL supports elliptic curve and curves list, the last is used. If OpenSSL supports elliptic curve and does not support curves list, the former is used.</td>
-<td>No</td>
-</tr>
+
 <tr>
 <td>verifyext</td>
 <td>String / Table</td>
@@ -199,28 +239,7 @@ Creates a context that is used to wrap a TCP connection. In case of errors, the 
 </td>
 <td>No</td>
 </tr>
-<tr>
-<td>alpn</td>
-<td>
-<ul>
-<li>for client: String / Array of strings</li>
-<li>for server: Function / Array of strings</li>
-</ul>
-</td>
-<td>For client, set the protocol or an array of protocols (in descending order of preference). The server can also set an array of protocols (in descending order of preference) or a callback that must return a protocol name or an array.
-</td>
-<td>No</td>
-</tr>
-<tr>
-<td>dane</td>
-<td>
-Boolean / Table
-</td>
-<td>
-A <code>true</code> value enables DNS-based Authentication of Named Entities (DANE). A table with <code>"no_ee_namechecks"</code> also enables DANE and set the respective flag.
-</td>
-<td>No</td>
-</tr>
+
 </table>
 
 Please, see [OpenSSL documentation](http://www.openssl.org/docs/) for more information.
