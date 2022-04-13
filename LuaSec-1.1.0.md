@@ -217,7 +217,7 @@ Creates a context that is used to wrap a TCP connection. In case of errors, the 
 Boolean / Table
 </td>
 <td>
-A `true` value enables DNS-based Authentication of Named Entities (DANE). A table with `"no_ee_namechecks"` also enables DANE and set the respective flag.
+A <code>true</code> value enables DNS-based Authentication of Named Entities (DANE). A table with <code>"no_ee_namechecks"</code> also enables DANE and set the respective flag.
 </td>
 <td>No</td>
 </tr>
