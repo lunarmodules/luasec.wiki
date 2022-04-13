@@ -102,30 +102,15 @@ Creates a context that is used to wrap a TCP connection. In case of errors, the 
 </tr>
 
 <tr>
-<td>key</td>
-<td>String</td>
-<td>Path to the file that contains the key (in PEM format).</td>
-<td>No</td>
-</tr>
-
-<tr>
-<td>password</td>
-<td>String / Function</td>
-<td>Password of the encrypted key, or a callback function that returns it. If the callback does not return a string, a null password is used.</td>
-<td>No</td>
-</tr>
-
-<tr>
-<td>certificate</td>
-<td>String</td>
-<td>Path to the file that contains the chain certificates. These must be in PEM format and must be sorted starting from the subject's certificate (client or server), followed by intermediate CA certificates if applicable, and ending at the highest level CA.</td>
-<td>No</td>
-</tr>
-
-<tr>
-<td>certificates</td>
-<td>Array</td>
-<td>It allows to inform more than one certificate. Each element of array is a table with fields <code>certificate</code> (path to the certificate file), <code>key</code> (path to the key file), and <code>password</code> (string or function). If you set <code>certificates</code> field, LuaSec will ignore the fields <code>certificate</code>, <code>key</code>, and <code>password</code> from "main" configuration table.</td>
+<td>alpn</td>
+<td>
+<ul>
+<li>for client: String / Array of strings</li>
+<li>for server: Function / Array of strings</li>
+</ul>
+</td>
+<td>For client, set the protocol or an array of protocols (in descending order of preference). The server can also set an array of protocols (in descending order of preference) or a callback that must return a protocol name or an array.
+</td>
 <td>No</td>
 </tr>
 
@@ -144,23 +129,16 @@ Creates a context that is used to wrap a TCP connection. In case of errors, the 
 </tr>
 
 <tr>
-<td>verify</td>
-<td>String / Table</td>
-<td>Options used to verify the certificates. Use an array of strings for multiple options.
-<ul>
-<li>"none"</li>
-<li>"peer"</li>
-<li>"client_once"</li>
-<li>"fail_if_no_peer_cert"</li>
-</ul>
-</td>
+<td>certificate</td>
+<td>String</td>
+<td>Path to the file that contains the chain certificates. These must be in PEM format and must be sorted starting from the subject's certificate (client or server), followed by intermediate CA certificates if applicable, and ending at the highest level CA.</td>
 <td>No</td>
 </tr>
 
 <tr>
-<td>options</td>
-<td>String / Table</td>
-<td>Options to change the behaviour of the OpenSSL library. Use an array of strings for multiple options.  See <tt>ssl.config.options</tt> for available options.</td>
+<td>certificates</td>
+<td>Array</td>
+<td>It allows to inform more than one certificate. Each element of array is a table with fields <code>certificate</code> (path to the certificate file), <code>key</code> (path to the key file), and <code>password</code> (string or function). If you set <code>certificates</code> field, LuaSec will ignore the fields <code>certificate</code>, <code>key</code>, and <code>password</code> from "main" configuration table.</td>
 <td>No</td>
 </tr>
 
@@ -179,20 +157,6 @@ Creates a context that is used to wrap a TCP connection. In case of errors, the 
 </tr>
 
 <tr>
-<td>depth</td>
-<td>Number</td>
-<td>Maximum depth in the certificate chain verification.</td>
-<td>No</td>
-</tr>
-
-<tr>
-<td>dhparam</td>
-<td>Function</td>
-<td>This callback function must return the DH parameters, used in the handshake.</td>
-<td>No</td>
-</tr>
-
-<tr>
 <td>curve</td>
 <td>String</td>
 <td>Select the elliptic curve.</td>
@@ -207,6 +171,66 @@ Creates a context that is used to wrap a TCP connection. In case of errors, the 
 </tr>
 
 <tr>
+<td>dane</td>
+<td>
+Boolean
+</td>
+<td>
+A <code>true</code> value enables DNS-based Authentication of Named Entities (DANE). A table with <code>"no_ee_namechecks"</code> also enables DANE and set the respective flag.
+</td>
+<td>No</td>
+</tr>
+
+<tr>
+<td>depth</td>
+<td>Number</td>
+<td>Maximum depth in the certificate chain verification.</td>
+<td>No</td>
+</tr>
+
+<tr>
+<td>dhparam</td>
+<td>Function</td>
+<td>This callback function must return the DH parameters, used in the handshake.</td>
+<td>No</td>
+</tr>
+
+<tr>
+<td>key</td>
+<td>String</td>
+<td>Path to the file that contains the key (in PEM format).</td>
+<td>No</td>
+</tr>
+
+<tr>
+<td>options</td>
+<td>String / Table</td>
+<td>Options to change the behaviour of the OpenSSL library. Use an array of strings for multiple options.  See <tt>ssl.config.options</tt> for available options.</td>
+<td>No</td>
+</tr>
+
+<tr>
+<td>password</td>
+<td>String / Function</td>
+<td>Password of the encrypted key, or a callback function that returns it. If the callback does not return a string, a null password is used.</td>
+<td>No</td>
+</tr>
+
+<tr>
+<td>verify</td>
+<td>String / Table</td>
+<td>Options used to verify the certificates. Use an array of strings for multiple options.
+<ul>
+<li>"none"</li>
+<li>"peer"</li>
+<li>"client_once"</li>
+<li>"fail_if_no_peer_cert"</li>
+</ul>
+</td>
+<td>No</td>
+</tr>
+
+<tr>
 <td>verifyext</td>
 <td>String / Table</td>
 <td>Extra options for handshake.
@@ -216,30 +240,6 @@ Creates a context that is used to wrap a TCP connection. In case of errors, the 
 <li>"crl_check": Verify the leaf certificate against the CRL list.</li>
 <li>"crl_check_chain": Verify all the certificate chain against the CRL list.</li>
 </ul>
-</td>
-<td>No</td>
-</tr>
-
-<tr>
-<td>alpn</td>
-<td>
-<ul>
-<li>for client: String / Array of strings</li>
-<li>for server: Function / Array of strings</li>
-</ul>
-</td>
-<td>For client, set the protocol or an array of protocols (in descending order of preference). The server can also set an array of protocols (in descending order of preference) or a callback that must return a protocol name or an array.
-</td>
-<td>No</td>
-</tr>
-
-<tr>
-<td>dane</td>
-<td>
-Boolean
-</td>
-<td>
-A <code>true</code> value enables DNS-based Authentication of Named Entities (DANE). A table with <code>"no_ee_namechecks"</code> also enables DANE and set the respective flag.
 </td>
 <td>No</td>
 </tr>
