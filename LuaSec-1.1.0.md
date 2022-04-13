@@ -4,8 +4,8 @@ This version is compatible with Lua 5.1, 5.2, 5.3, 5.4, and LuaJIT.
 
 #### Version 1.1.0:
 
-* Fix: Removed unused in `https.lua`
 * Fix: Added missing DANE flag
+* Fix: Removed unused parameter in `https.lua`
 
 ***
 
