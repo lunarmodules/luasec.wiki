@@ -214,10 +214,10 @@ Creates a context that is used to wrap a TCP connection. In case of errors, the 
 <tr>
 <td>dane</td>
 <td>
-Boolean
+Boolean / Table
 </td>
 <td>
-Enable configuration to use DNS-based Authentication of Named Entities (DANE)
+A `true` value enables DNS-based Authentication of Named Entities (DANE). A table with `"no_ee_namechecks"` also enables DANE and set the respective flag.
 </td>
 <td>No</td>
 </tr>
