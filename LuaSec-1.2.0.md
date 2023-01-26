@@ -287,7 +287,7 @@ For example:
 ***
 ### <a id="conn_exportkeyingmaterial"></a>conn:exportkeyingmaterial()
 
-Returns some keying material used in the TLS connection.
+Returns some keying material used in the TLS connection creation.
 
 ***
 ### <a id="conn_getalpn"></a>conn:getalpn()
