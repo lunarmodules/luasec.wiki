@@ -226,8 +226,7 @@ A <code>true</code> value enables DNS-based Authentication of Named Entities (DA
 <li>for client: Function</li>
 <li>for server: Function / Table</li>
 </ul>
-</td>
-<td>Set a callback for pre-shared key. For client, it is a callback that receives as parameters: the identity hint (`string` or `nil`), maximum identity length (`number`) allowed to return, and maximum PSK length (`number`) to return. The callback must return the identity (`string`) and the PSK (`string`). For the server, it can be a function callback that receives the identity (`string`) and the maximum PSK length (`number`). The callback returns the PSK (`string`). The server can also setup a table with two fields: `hint` and `callback`. The identity hint (`string`) is sent to the client during the handshake; the callback is the same explained before.
+<td>Set a callback for pre-shared key. For client, it is a callback that receives as parameters: the identity hint (<code>string<code> or <code>nil<code>), maximum identity length (<code>number<code>) allowed to return, and maximum PSK length (<code>number</code>) to return. The callback must return the identity (<code>string</code>) and the PSK (<code>string</code>). For the server, it can be a function callback that receives the identity (<code>string</code>) and the maximum PSK length (<code>number</code>). The callback returns the PSK (<code>string</code>). The server can also setup a table with two fields: <code>hint</code> and <code>callback</code>. The identity hint (<code>string</code>) is sent to the client during the handshake; the callback is the same explained before.
 </td>
 <td>No</td>
 </tr>
