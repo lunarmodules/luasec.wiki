@@ -19,6 +19,7 @@ This version is compatible with Lua 5.1, 5.2, 5.3, 5.4, and LuaJIT.
 * [conn:exportkeyingmaterial](#conn_exportkeyingmaterial)
 * [conn:getalpn](#conn_getalpn)
 * [conn:getfinished](#conn_getfinished)
+* [conn:getlocalcertificate](#conn_getlocalcertificate)
 * [conn:getpeercertificate](#conn_getpeercertificate)
 * [conn:getpeerchain](#conn_getpeerchain)
 * [conn:getpeerverification](#conn_getpeerverification)
@@ -298,6 +299,13 @@ Returns the selected protocol.
 ### <a id="conn_getfinished"></a>conn:getfinished()
 
 Returns the latest "Finished" message sent out.
+
+***
+### <a id="conn_getlocalcertificate"></a>conn:getlocalcertificate([n])
+
+Returns the nth certificate of the chain sent to our peer.
+
+Default value to `n` is 1.
 
 ***
 ### <a id="conn_getpeercertificate"></a>conn:getpeercertificate([n])
