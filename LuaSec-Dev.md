@@ -2,10 +2,10 @@ LuaSec depends on OpenSSL, and integrates with LuaSocket to make it easy to add 
 
 This version is compatible with Lua 5.1, 5.2, 5.3, 5.4, and LuaJIT.
 
-#### Version 1.2.0:
+#### Version X.Y.Z:
 
-* Add key material export method
-* Add backguard compat for openssl on providers
+* Add :getlocalchain() + :getlocalcertificate() to mirror the peer methods (@mwild1)
+* Add Pre-Shared Key (PSK) support (@jclab-joseph)
 
 ***
 
