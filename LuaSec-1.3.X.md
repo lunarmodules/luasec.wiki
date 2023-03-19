@@ -2,7 +2,7 @@ LuaSec depends on OpenSSL, and integrates with LuaSocket to make it easy to add 
 
 This version is compatible with Lua 5.1, 5.2, 5.3, 5.4, and LuaJIT.
 
-### Version 1.3.1:
+#### Version 1.3.1:
 
 * Fix: check if PSK is available
 
