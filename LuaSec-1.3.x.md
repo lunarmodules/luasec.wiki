@@ -2,6 +2,12 @@ LuaSec depends on OpenSSL, and integrates with LuaSocket to make it easy to add 
 
 This version is compatible with Lua 5.1, 5.2, 5.3, 5.4, and LuaJIT.
 
+#### Version 1.3.2:
+
+* Fix: place EAI_OVERFLOW inside macro, unbreak build on <10.7 (Sergey Fedorov)
+* Fix: Expand workaround for zero errno to OpenSSL 3.0.x (Kim Alvefur)
+* Fix: reset block timeout at send or receive (MartinDahlberg)
+
 #### Version 1.3.1:
 
 * Fix: check if PSK is available
