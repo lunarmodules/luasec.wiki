@@ -457,6 +457,10 @@ The server uses the second form to register pairs of \<name,context\>, using par
 
 When the name informed by the client was not registered by the server, if <tt>strict</tt> is <tt>true</tt>, the handshake fails. If <tt>strict</tt> is <tt>false</tt>,  the server uses the context passed in <tt>ssl.wrap()</tt> call and the handshake proceeds.
 
+If the client does not send the TLS SNI extension, no name is selected or validated, regardless of <tt>strict</tt>; the server uses the context passed to <tt>ssl.wrap()</tt> and the handshake proceeds. SNI is optional in TLS.
+
+<tt>strict</tt> therefore rejects unknown supplied names; it does not require clients to send SNI.
+
 ***
 ### <a id="conn_want"></a>conn:want()
 
